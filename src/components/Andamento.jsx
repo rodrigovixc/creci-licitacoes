@@ -6,7 +6,7 @@ import ARQ from '../data/arquitetura.json'
 import Doc from './Doc'
 
 const GRAV = { bloqueante: ['bloqueante', 'bloqueantes'], importante: ['importante', 'importantes'], menor: ['menor', 'menores'] }
-const COR = { aprovada: 'feito', 'em-correcao': 'andamento', 'sem-veredito': 'andamento', 'sem-mudanca': 'feito', parada: 'pendente', 'parada-respondida': 'pendente', 'nao-iniciada': 'planejado', repete: 'planejado', 'sem-registro': 'planejado' }
+const COR = { aprovada: 'feito', 'em-correcao': 'andamento', 'sem-veredito': 'andamento', 'sem-mudanca': 'feito', parada: 'pendente', 'parada-respondida': 'pendente', 'nao-iniciada': 'planejado', repete: 'planejado', 'repete-com-execucoes': 'andamento', 'sem-registro': 'planejado' }
 
 const Html = ({ h }) => <span dangerouslySetInnerHTML={{ __html: h }} />
 
