@@ -136,9 +136,10 @@ function Etapa({ et }) {
           : <>Etapa sem prompt próprio. Pedido e critério de pronto: {et.pedido.map((x) => <code key={x}>{x}</code>)}</>}
       </p>
       {et.intro && <Doc html={et.intro} />}
-      {et.tokens > 0 && (
+      {(et.tokens > 0 || et.semCusto > 0) && (
         <p className="and-meta">
           <b>Custo das rodadas registradas:</b> {et.tokens.toLocaleString('pt-BR')} tokens do revisor.
+          {et.semCusto > 0 && ` ${et.semCusto} ${et.semCusto === 1 ? 'rodada ficou' : 'rodadas ficaram'} fora do total, sem custo registrado.`}
         </p>
       )}
 
