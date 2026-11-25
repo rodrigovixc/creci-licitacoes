@@ -6,7 +6,7 @@ import ARQ from '../data/arquitetura.json'
 import Doc from './Doc'
 
 const GRAV = { bloqueante: ['bloqueante', 'bloqueantes'], importante: ['importante', 'importantes'], menor: ['menor', 'menores'] }
-const COR = { aprovada: 'feito', 'em-correcao': 'andamento', 'sem-veredito': 'andamento', 'sem-mudanca': 'feito', parada: 'pendente', 'parada-respondida': 'pendente', 'nao-iniciada': 'planejado' }
+const COR = { aprovada: 'feito', 'em-correcao': 'andamento', 'sem-veredito': 'andamento', 'sem-mudanca': 'feito', parada: 'pendente', 'parada-respondida': 'pendente', 'nao-iniciada': 'planejado', repete: 'planejado', 'sem-registro': 'planejado' }
 
 const Html = ({ h }) => <span dangerouslySetInnerHTML={{ __html: h }} />
 
@@ -113,7 +113,7 @@ function Impacto({ e }) {
         <small className="and-data">{e.data}</small>
       </summary>
       <div className="and-corpo">
-        <p className="and-meta">A lista do que a mudança toca, gravada na fatia 1 da etapa.</p>
+        <p className="and-meta">A fatia 1 da etapa grava aqui a lista do que a mudança toca.</p>
         <Doc html={e.html} />
       </div>
     </details>
@@ -140,7 +140,7 @@ function Etapa({ et }) {
           <h3>Fatias</h3>
           <ul className="arq-itens and-fatias">
             {et.fatias.map((f) => (
-              <li key={f.ancora} id={f.ancora} className={'s-' + COR[f.sit]}>
+              <li key={f.ancora} id={f.ancora} className={'s-' + COR[f.sit] + (f.execucao ? ' and-exec' : '')}>
                 <span>{A.situacoes[f.sit]}</span>
                 {f.n != null && <>{f.n}. </>}{f.t}
                 {f.rodadas > 0 && <small> · {f.rodadas} {f.rodadas === 1 ? 'rodada' : 'rodadas'}</small>}
@@ -164,7 +164,10 @@ function Etapa({ et }) {
       {et.docs.length > 0 && (
         <>
           <h3>Documentos da etapa</h3>
-          <p className="arq-dica">Os documentos aparecem como estão no repositório. Enquanto a fatia que escreve o documento não for aprovada, ele é rascunho.</p>
+          <p className="arq-dica">
+            Os documentos aparecem como estão no repositório.
+            {et.status !== 'feito' && ' Enquanto a fatia que escreve o documento não for aprovada, ele é rascunho.'}
+          </p>
           {et.docs.map((d) => d.link
             ? (
               <p key={d.arquivo} className="and-meta and-doc-link">
