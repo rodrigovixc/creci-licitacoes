@@ -34,6 +34,7 @@ function Rodada({ e }) {
         <p className="and-meta"><b>Fatia:</b> {e.fatiaNome}</p>
         <p className="and-meta"><b>Entregue ao revisor:</b> <Html h={e.entregue} /></p>
         <p className="and-meta"><b>Checagens:</b> <Html h={e.checagens} /></p>
+        {e.custo && <p className="and-meta"><b>Custo:</b> <Html h={e.custo} /></p>}
         {e.achados.length > 0 && (
           <>
             <h4>Achados</h4>
@@ -134,6 +135,11 @@ function Etapa({ et }) {
         <code>{et.arquivo}</code>
       </p>
       {et.intro && <Doc html={et.intro} />}
+      {et.tokens > 0 && (
+        <p className="and-meta">
+          <b>Custo das rodadas registradas:</b> {et.tokens.toLocaleString('pt-BR')} tokens do revisor.
+        </p>
+      )}
 
       {et.fatias.length > 0 && (
         <>
