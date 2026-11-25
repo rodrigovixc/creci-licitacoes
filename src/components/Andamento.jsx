@@ -127,12 +127,13 @@ function Etapa({ et }) {
   return (
     <article className="and-etapa" id={'andamento-' + et.id}>
       <h2>
-        <span className="cod">{et.id}</span> {et.nome}
+        {!et.semPrompt && <span className="cod">{et.id}</span>} {et.nome}
         <span className={'arq-pill s-' + et.status}>{ARQ.status[et.status]}</span>
       </h2>
       <p className="and-links">
-        <a className="ref" href={'#prompts/' + et.id}>prompt da etapa</a>
-        <code>{et.arquivo}</code>
+        {et.arquivo
+          ? <><a className="ref" href={'#prompts/' + et.id}>prompt da etapa</a> <code>{et.arquivo}</code></>
+          : <>Etapa sem prompt próprio. Pedido e critério de pronto: {et.pedido.map((x) => <code key={x}>{x}</code>)}</>}
       </p>
       {et.intro && <Doc html={et.intro} />}
       {et.tokens > 0 && (
