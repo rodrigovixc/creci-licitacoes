@@ -239,7 +239,7 @@
 "tipo": "ponte",
 "titulo": "Portas",
 "sub": "o que o módulo pede ao ERP e ao mundo",
-"texto": "Interfaces: Identidade, CadastroPessoas, Rubricas, Numerador, Pagador, Patrimonio, Assinador, Calendario, Notificador, ConsultaPncp, PublicadorPncp, PrecosPublicos, Integridade e ResultadoDisputa. O domínio depende só delas.",
+"texto": "Interfaces: Identidade, CadastroPessoas, Rubricas, Numerador, Pagador, Patrimonio, Assinador, Calendario, Notificador, Configuracoes, ConsultaPncp, PublicadorPncp, PrecosPublicos, Integridade e ResultadoDisputa. O domínio depende só delas.",
 "padroes": [
 "Bridge"
 ],
