@@ -153,7 +153,7 @@
 "tipo": "dominio",
 "titulo": "Corrente de guardas",
 "sub": "qualquer elo pode barrar",
-"texto": "Em ordem: a seta existe na versão do fluxo do processo; quem age tem o cargo e a designação vigente; a alçada e o ato de delegação valem na data; há motivação (Lei 9.784, art. 50); as peças obrigatórias estão juntadas; nenhuma trava por decisão bloqueia; a regra da linha do quadro é cumprida. Usará o Pipeline do Laravel.",
+"texto": "Em ordem: a seta existe no fluxo do código; quem age tem o cargo e a designação vigente; a alçada e o ato de delegação valem na data; há motivação (Lei 9.784, art. 50); as peças obrigatórias estão juntadas; nenhuma trava por decisão bloqueia; a regra da linha do quadro é cumprida. Usará o Pipeline do Laravel.",
 "padroes": [
 "Chain of Responsibility"
 ],
@@ -169,7 +169,7 @@
 "tipo": "dado",
 "titulo": "Fluxo no código",
 "sub": "conferido contra o fluxo.json · versão 16.5",
-"texto": "O fluxo.json que o gerador do diagrama produz (187 nós, setas, quem faz, base legal) será importado com versão. Cada processo guardará a versão em que nasceu. Um teste falhará se o código usar uma seta que o diagrama não tem.",
+"texto": "O fluxo.json que o gerador do diagrama produz (187 nós, setas, quem faz, base legal) terá uma cópia no ERP, e o fluxo ficará no código do módulo, sem importação e sem versão por processo. O diagrama e o código mudarão juntos, e um teste falhará se um tiver seta que o outro não tem.",
 "adr": [
 "ADR-017"
 ]
@@ -181,7 +181,7 @@
 "tipo": "dado",
 "titulo": "Parâmetros e travas",
 "sub": "compras_parametros · compras_decisoes",
-"texto": "Limites de dispensa, prazos, tolerância e pequena monta, com vigência e ato. As 29 decisões pendentes viram travas: quando uma decisão sair, cadastra-se o ato e a trava libera, sem deploy. Sem o Regulamento de Contratações, o sistema roda no modo restritivo.",
+"texto": "Limites de dispensa e pequena monta, que mudam por decreto, com vigência e ato. Prazo interno e tolerância na página de Configurações do ERP. As 29 decisões pendentes viram travas: quando uma decisão sair, cadastra-se o ato e a trava libera, sem deploy. Sem o Regulamento de Contratações, o sistema roda no modo restritivo.",
 "adr": [
 "ADR-008",
 "ADR-016"
