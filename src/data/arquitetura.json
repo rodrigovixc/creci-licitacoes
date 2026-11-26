@@ -167,8 +167,8 @@
 "x": 10,
 "y": 280,
 "tipo": "dado",
-"titulo": "Fluxo importado",
-"sub": "compras_fluxo_* · versão 16.5",
+"titulo": "Fluxo no código",
+"sub": "conferido contra o fluxo.json · versão 16.5",
 "texto": "O fluxo.json que o gerador do diagrama produz (187 nós, setas, quem faz, base legal) será importado com versão. Cada processo guardará a versão em que nasceu. Um teste falhará se o código usar uma seta que o diagrama não tem.",
 "adr": [
 "ADR-017"
@@ -751,7 +751,7 @@
 "x": 300,
 "y": 520,
 "titulo": "Incremento 0 · Fundação",
-"sub": "ponte, fluxo importado, eventos, livro-razão",
+"sub": "ponte, fluxo no código, eventos, livro-razão",
 "status": "planejado",
 "texto": "Base técnica do módulo dentro do ERP. Pronto quando um usuário do ERP abrir o módulo, a tela de parâmetros mostrar os limites do Decreto 12.807, o painel mostrar as travas e o teste de arquitetura passar.",
 "itens": [
@@ -768,7 +768,7 @@
 "status": "planejado"
 },
 {
-"t": "Importação do fluxo v16.5",
+"t": "Cópia e leitura do diagrama v16.5",
 "status": "planejado"
 },
 {
