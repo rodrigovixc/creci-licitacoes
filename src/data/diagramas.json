@@ -20,7 +20,7 @@
  {
   "tipo": "dataflow",
   "nome": "Fluxo de dados",
-  "titulo": "O dinheiro de uma compra: o que o módulo fará e o que fica com o Financeiro",
+  "titulo": "O dinheiro de uma compra: a parte do módulo e a do Financeiro",
   "arquivo": "diagramas/dataflow.html"
  },
  {
