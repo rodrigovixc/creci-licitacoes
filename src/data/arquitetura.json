@@ -181,7 +181,7 @@
 "tipo": "dado",
 "titulo": "Parâmetros e travas",
 "sub": "compras_parametros · compras_decisoes",
-"texto": "Limites de dispensa e pequena monta, que mudam por decreto, com vigência e ato. Prazo interno e tolerância na página de Configurações do ERP. As 29 decisões pendentes viram travas: quando uma decisão sair, cadastra-se o ato e a trava libera, sem deploy. Sem o Regulamento de Contratações, o sistema roda no modo restritivo.",
+"texto": "Limites que mudam por decreto, como os de dispensa, com vigência e ato. Tolerância, pequena monta e valor de corte na página de Configurações do ERP. Prazo de cada passo no catálogo de ritos. As 29 decisões pendentes viram travas: quando uma decisão sair, cadastra-se o ato e a trava libera, sem deploy. Sem o Regulamento de Contratações, o sistema roda no modo restritivo.",
 "adr": [
 "ADR-008",
 "ADR-016"
