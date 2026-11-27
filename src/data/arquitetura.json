@@ -699,7 +699,7 @@
 "titulo": "Arquitetura",
 "sub": "versão 2.0 · módulo com ponte",
 "status": "andamento",
-"texto": "ADR-015 (módulo isolado dentro do ERP, com ponte) aceito em 11/11/2026. Em 26/11/2026, o desenvolvedor responsável respondeu os ADRs 003 a 012 e 017. Em 27/11/2026, ele tirou do módulo o controle do orçamento. O módulo criará a despesa aberta pelo serviço do ERP quando o fiscal aceitar a nota, e o Financeiro pagará. Os ADRs 013, 014, 016, 018 e 019 têm prévia do desenvolvedor de 27/11/2026 e aguardam o aceite da Diretoria.",
+"texto": "ADR-015 (módulo isolado dentro do ERP, com ponte) aceito em 11/11/2026. Em 26/11/2026, o desenvolvedor responsável respondeu os ADRs 003 a 012 e 017. Em 27/11/2026, ele tirou do módulo o controle do orçamento. O módulo criará a despesa aberta pelo serviço do ERP quando o fiscal aceitar a nota, e o Financeiro pagará. Os ADRs 013, 014, 016, 018 e 019 têm prévia do desenvolvedor responsável de 27/11/2026 e aguardam o aceite da Diretoria. A prévia recusa o ADR-019 como estava, com uma alternativa aceita: o cadastro de contratos do ERP ficará como está.",
 "itens": [
 {
 "t": "ADR-015: módulo dentro do ERP, com ponte",
