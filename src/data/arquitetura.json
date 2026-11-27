@@ -751,7 +751,7 @@
 "x": 300,
 "y": 520,
 "titulo": "Incremento 0 · Fundação",
-"sub": "ponte, fluxo no código, eventos, livro-razão",
+"sub": "ponte, fluxo no código, eventos, peças",
 "status": "planejado",
 "texto": "Base técnica do módulo dentro do ERP. Pronto quando um usuário do ERP abrir o módulo, a tela de parâmetros mostrar os limites do Decreto 12.807, o painel mostrar as travas e o teste de arquitetura passar.",
 "itens": [
@@ -789,10 +789,6 @@
 },
 {
 "t": "Numeração oficial",
-"status": "planejado"
-},
-{
-"t": "Livro-razão orçamentário",
 "status": "planejado"
 },
 {
@@ -844,7 +840,7 @@
 "titulo": "Incremento 5 · Execução e pagamento",
 "sub": "passos 30 a 41b",
 "status": "planejado",
-"texto": "Pronto quando uma nota real for liquidada no módulo e paga no ERP, e pagamento sem recebimento for impossível."
+"texto": "Pronto quando despesa sem nota aceita pelo fiscal for impossível nos caminhos do módulo, uma nota real virar despesa aberta no ERP e for paga pelo Financeiro, e a ata não aceitar contratação acima do saldo."
 },
 {
 "id": "i6",
@@ -853,7 +849,7 @@
 "titulo": "Incremento 6 · Alterações, sanções e exercício",
 "sub": "passos 42 a 44b e faixa SA",
 "status": "planejado",
-"texto": "Pronto quando aditivo acima do limite for recusado e o exercício seguinte abrir com os contratos contínuos empenhados."
+"texto": "Pronto quando aditivo acima do limite for recusado, a inidoneidade só for aplicada pela Presidência, e o exercício seguinte abrir com cada contrato contínuo à espera do empenho novo, até o Financeiro informar o número."
 },
 {
 "id": "i7",
