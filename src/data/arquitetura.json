@@ -123,7 +123,7 @@
 "tipo": "dominio",
 "titulo": "Comando",
 "sub": "cada ato do usuário vira um objeto",
-"texto": "AprovarDemanda, ReservarDotacao, Empenhar, Liquidar... O comando leva o processo, o destino, quem age, a motivação e os anexos. Depois de executado, ele é o próprio registro do ato no processo administrativo.",
+"texto": "AprovarDemanda, InformarReserva, InformarEmpenho, AceitarNota... O comando leva o processo, o destino, quem age, a motivação e os anexos. Depois de executado, ele é o próprio registro do ato no processo administrativo.",
 "padroes": [
 "Command"
 ],
@@ -221,8 +221,8 @@
 "y": 520,
 "tipo": "dominio",
 "titulo": "Efeitos",
-"sub": "prazos, alertas, livro-razão, peças",
-"texto": "Depois do evento, os efeitos rodam: fecham e abrem prazos, agendam alertas, lançam no livro-razão orçamentário, juntam peças e põem escritas externas na caixa de saída. Quem avança o processo não precisa saber quem está ouvindo.",
+"sub": "prazos, alertas, peças, despesa",
+"texto": "Depois do evento, os efeitos rodam: fecham e abrem prazos, agendam alertas, juntam peças, criam a despesa aberta pela porta Pagador e põem escritas externas na caixa de saída. Quem avança o processo não precisa saber quem está ouvindo.",
 "padroes": [
 "Observer"
 ],
@@ -555,14 +555,14 @@
 ]
 },
 {
-"titulo": "Financeiro liquida e o ERP paga (passos 34 e 35)",
+"titulo": "O fiscal aceita a nota e o Financeiro paga (passos 33a a 35)",
 "passos": [
 {
 "nos": [
 "pessoas",
 "telas"
 ],
-"texto": "O Financeiro registrará a liquidação com o termo de recebimento definitivo e a nota fiscal."
+"texto": "O fiscal registrará o aceite da nota, com o recebimento definitivo."
 },
 {
 "nos": [
@@ -571,21 +571,21 @@
 "comando",
 "transicao"
 ],
-"texto": "A fachada montará o comando Liquidar, e o TransicaoService o executará."
+"texto": "A fachada montará o comando do aceite, e o TransicaoService o executará."
 },
 {
 "nos": [
 "guardas",
 "parametros"
 ],
-"texto": "As guardas conferirão o recebimento definitivo, o saldo do empenho e a data do comprovante (RN-223)."
+"texto": "As guardas conferirão o recebimento definitivo, o número do empenho que o Financeiro informou e a data do comprovante (RN-223)."
 },
 {
 "nos": [
 "evento",
 "efeitos"
 ],
-"texto": "O evento será gravado, e o efeito lançará a liquidação no livro-razão orçamentário."
+"texto": "O evento será gravado. O controle do orçamento fica fora do módulo, e nada será lançado num livro do orçamento (ADR-006)."
 },
 {
 "nos": [
@@ -595,7 +595,7 @@
 "erpsvc",
 "oracle"
 ],
-"texto": "Pela porta Pagador, o adaptador chamará o DespesaService do ERP, que criará a despesa e pagará como já faz hoje."
+"texto": "Pela porta Pagador, o adaptador chamará o DespesaService do ERP, que criará a despesa aberta. O Financeiro a liquidará e a pagará na tela de Despesas, como hoje."
 },
 {
 "nos": [
@@ -603,7 +603,7 @@
 "fachada",
 "portas"
 ],
-"texto": "O agendador lerá o pagamento pela mesma porta e lançará PAGAMENTO no livro-razão."
+"texto": "O agendador lerá a baixa pela mesma porta, e o módulo nunca gravará o pagamento."
 },
 {
 "nos": [

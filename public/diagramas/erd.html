@@ -10480,8 +10480,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <ul>
           <li>Tipo SQL só aparece onde a especificação diz JSON. Os demais serão fixados na etapa c4.</li>
           <li>auditoria, datas e prazos são grupos de colunas que a especificação não detalha.</li>
-          <li>O saldo não é coluna: será uma visão SQL sobre compras_orcamento_lancamentos.</li>
+          <li>O saldo não é coluna: seria uma visão SQL sobre compras_orcamento_lancamentos, que saiu do módulo em 27/11/2026.</li>
           <li>Os valores permitidos de cada status e tipo estão nas tabelas da seção 5.9.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot amber"></div>
+          <h3>Depois do aceite de 27/11/2026</h3>
+        </div>
+        <ul>
+          <li>As tabelas compras_orcamento_* saem do módulo: o orçamento fica com o Financeiro e o sistema contábil (ADR-006).</li>
+          <li>O módulo guardará só o número da reserva e o do empenho que o Financeiro informar.</li>
+          <li>A especificação muda na etapa c2, e este diagrama segue a especificação.</li>
         </ul>
       </div>
     </div>
