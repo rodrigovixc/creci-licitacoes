@@ -711,6 +711,9 @@ tr.alvo td { background: var(--accent-soft); }
 .and-fatias { font-size: 15.5px; gap: 6px; }
 .and-fatias li span { min-width: 210px; font-size: 13.5px; }
 .and-fatias small { font-size: 14px; color: var(--mute); }
+.and-fatias li.and-exec { padding-left: 22px; }
+.and-fatias li.and-exec::before { content: '↳ '; color: var(--mute); }
+.and-etapa .arq-pill { font-size: 12.5px; }
 .and-evento > summary { font-size: 17px; }
 .and-evento > summary .carimbo { transform: none; }
 .and-data { font-family: var(--sans); font-stretch: 100%; font-weight: 500; font-size: 13px; color: var(--mute); }

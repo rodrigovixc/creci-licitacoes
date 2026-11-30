@@ -6,7 +6,7 @@ import ARQ from '../data/arquitetura.json'
 import Doc from './Doc'
 
 const GRAV = { bloqueante: ['bloqueante', 'bloqueantes'], importante: ['importante', 'importantes'], menor: ['menor', 'menores'] }
-const COR = { aprovada: 'feito', 'em-correcao': 'andamento', 'sem-veredito': 'andamento', 'sem-mudanca': 'feito', parada: 'pendente', 'parada-respondida': 'pendente', 'nao-iniciada': 'planejado' }
+const COR = { aprovada: 'feito', 'em-correcao': 'andamento', 'sem-veredito': 'andamento', 'sem-mudanca': 'feito', parada: 'pendente', 'parada-respondida': 'pendente', 'nao-iniciada': 'planejado', repete: 'planejado', 'repete-com-execucoes': 'andamento', 'sem-registro': 'planejado' }
 
 const Html = ({ h }) => <span dangerouslySetInnerHTML={{ __html: h }} />
 
@@ -34,6 +34,7 @@ function Rodada({ e }) {
         <p className="and-meta"><b>Fatia:</b> {e.fatiaNome}</p>
         <p className="and-meta"><b>Entregue ao revisor:</b> <Html h={e.entregue} /></p>
         <p className="and-meta"><b>Checagens:</b> <Html h={e.checagens} /></p>
+        {e.custo && <p className="and-meta"><b>Custo:</b> <Html h={e.custo} /></p>}
         {e.achados.length > 0 && (
           <>
             <h4>Achados</h4>
@@ -113,7 +114,7 @@ function Impacto({ e }) {
         <small className="and-data">{e.data}</small>
       </summary>
       <div className="and-corpo">
-        <p className="and-meta">A lista do que a mudança toca, gravada na fatia 1 da etapa.</p>
+        <p className="and-meta">A fatia 1 da etapa grava aqui a lista do que a mudança toca.</p>
         <Doc html={e.html} />
       </div>
     </details>
@@ -126,21 +127,28 @@ function Etapa({ et }) {
   return (
     <article className="and-etapa" id={'andamento-' + et.id}>
       <h2>
-        <span className="cod">{et.id}</span> {et.nome}
+        {!et.semPrompt && <span className="cod">{et.id}</span>} {et.nome}
         <span className={'arq-pill s-' + et.status}>{ARQ.status[et.status]}</span>
       </h2>
       <p className="and-links">
-        <a className="ref" href={'#prompts/' + et.id}>prompt da etapa</a>
-        <code>{et.arquivo}</code>
+        {et.arquivo
+          ? <><a className="ref" href={'#prompts/' + et.id}>prompt da etapa</a> <code>{et.arquivo}</code></>
+          : <>Etapa sem prompt próprio. Pedido e critério de pronto: {et.pedido.map((x) => <code key={x}>{x}</code>)}</>}
       </p>
       {et.intro && <Doc html={et.intro} />}
+      {(et.tokens > 0 || et.semCusto > 0) && (
+        <p className="and-meta">
+          <b>Custo das rodadas registradas:</b> {et.tokens.toLocaleString('pt-BR')} tokens do revisor.
+          {et.semCusto > 0 && ` ${et.semCusto} ${et.semCusto === 1 ? 'rodada ficou' : 'rodadas ficaram'} fora do total, sem custo registrado.`}
+        </p>
+      )}
 
       {et.fatias.length > 0 && (
         <>
           <h3>Fatias</h3>
           <ul className="arq-itens and-fatias">
             {et.fatias.map((f) => (
-              <li key={f.ancora} id={f.ancora} className={'s-' + COR[f.sit]}>
+              <li key={f.ancora} id={f.ancora} className={'s-' + COR[f.sit] + (f.execucao ? ' and-exec' : '')}>
                 <span>{A.situacoes[f.sit]}</span>
                 {f.n != null && <>{f.n}. </>}{f.t}
                 {f.rodadas > 0 && <small> · {f.rodadas} {f.rodadas === 1 ? 'rodada' : 'rodadas'}</small>}
@@ -164,7 +172,10 @@ function Etapa({ et }) {
       {et.docs.length > 0 && (
         <>
           <h3>Documentos da etapa</h3>
-          <p className="arq-dica">Os documentos aparecem como estão no repositório. Enquanto a fatia que escreve o documento não for aprovada, ele é rascunho.</p>
+          <p className="arq-dica">
+            Os documentos aparecem como estão no repositório.
+            {et.status !== 'feito' && ' Enquanto a fatia que escreve o documento não for aprovada, ele é rascunho.'}
+          </p>
           {et.docs.map((d) => d.link
             ? (
               <p key={d.arquivo} className="and-meta and-doc-link">

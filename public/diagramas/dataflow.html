@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>Diagrama O dinheiro de uma compra: da dotação ao pagamento</title>
+  <title>Diagrama O dinheiro de uma compra: a parte do módulo e a do Financeiro</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -6114,19 +6114,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
            data-preset-badge-blueprint="PLANTA / REV 01"
            data-preset-badge-editorial="EDITORIAL / NOTA DE CAMPO">
         <div class="pulse-dot"></div>
-        <h1>O dinheiro de uma compra: da dotação ao pagamento</h1>
+        <h1>O dinheiro de uma compra: a parte do módulo e a do Financeiro</h1>
       </div>
     </div>
 
-    <script id="archify-explanations-data" type="application/json">{"portaPagador":"A porta Pagador criará a despesa liquidada no ERP e lerá o pagamento. No ERP, o adaptador será o DespesaService e o modelo Despesa. A despesa continuará do ERP.","dotacao":"Na abertura do exercício, a dotação de cada rubrica será cadastrada ou importada (compras_orcamento_rubricas), com o lançamento DOTACAO_INICIAL. Toda alteração depois disso será um movimento (compras_orcamento_movimentos): reformulação de acréscimo ou de redução, suplementação, remanejamento de saída e de entrada. Os homologados entrarão como CREDITO_ADICIONAL. Quando a receita frustrar, a limitação de empenho será registrada por ato (compras_orcamento_limitacoes), com o lançamento LIMITACAO (passo 11a).","reserva":"No passo 12, o Financeiro reservará a dotação (compras_orcamento_reservas), com o lançamento RESERVA, e o disponível cairá na hora. No passo 19, o sistema comparará o valor pesquisado com a reserva: complementará a reserva ou liberará a diferença. A liberação entrará como RESERVA_LIBERACAO.","empenho":"A reserva virará empenho: nota de empenho pelas parcelas do exercício (compras_orcamento_empenhos, tipo ordinário, estimativo ou global). O sistema registrará o lançamento EMPENHO. A anulação de empenho entrará como EMPENHO_ANULACAO.","liquidacao":"Nota de liquidação numerada (compras_orcamento_liquidacoes): valor bruto, glosa, desconto de desempenho, retenções e valor líquido, com o lançamento LIQUIDACAO. Cada retenção (IR, CSLL, PIS, COFINS, INSS, ISS ou autônomo) será um lançamento extraorçamentário (compras_orcamento_retencoes), com o tipo RETENCAO. O bloco de caixa do painel mostrará as retenções a recolher.","ordem":"A ordem de pagamento terá as duas assinaturas, do Presidente e do Tesoureiro, e o saldo da conta conferido (compras_orcamento_ordens_pagamento). A ordem bancária guardará o comprovante e a referência da despesa no ERP (compras_orcamento_ordens_bancarias). O sistema registrará o lançamento PAGAMENTO. O passo 35 consultará o caixa da conta.","fechamento":"No fechamento, o sistema inscreverá os restos a pagar, processados e não processados (compras_orcamento_restos_pagar), com o lançamento RESTO_A_PAGAR. As reservas vencerão em 31 de dezembro, com o lançamento RESERVA_VENCIMENTO. Por fim, conciliará o painel com a contabilidade.","trava":"Pago ≤ liquidado ≤ empenhado ≤ dotação atualizada − limitado. O teste de propriedade rodará sobre o livro-razão. Um lançamento que viole a desigualdade será bloqueado e gerará achado.","estorno":"Nenhum lançamento será alterado nem apagado. O estorno será um lançamento novo, com o valor de sinal inverso e estorna_lancamento_id apontando o lançamento original (RN-200).","razao":"Cada lançamento terá rubrica, exercício, tipo, valor com sinal, origem (origem_tipo e origem_id), ato_ref, estorna_lancamento_id e o evento de origem (evento_id). O banco só aceitará inserção (ADR-006 e RN-200). Os cadastros do ato (reserva, empenho, movimento) guardarão número, rubrica e credor; saldo e status virão só daqui.","saldo":"O saldo será uma view, sem coluna de saldo em tabela. O SQL rodará em Oracle e em Postgres. Um teste em tests/Oracle conferirá a view no Oracle, porque a suíte comum roda em Postgres.","painel":"Uma linha por rubrica: dotação inicial, créditos adicionais, limitado, dotação atualizada, planejado (PCA), pré-reservado, reservado, empenhado, anulado, liquidado, pago, saldo de empenho a liquidar, liquidado a pagar, disponível contábil, disponível para novas solicitações e folga. O painel escreverá a invariante RN-198."}</script>
-    <script id="archify-payloads-data" type="application/json">{"f-dot":{"role":"flow","summary":"Tipos de lançamento: DOTACAO_INICIAL, CREDITO_ADICIONAL (reformulações homologadas) e LIMITACAO (limitação de empenho)"},"f-res":{"role":"flow","summary":"Tipos de lançamento: RESERVA (passo 12) e RESERVA_LIBERACAO (diferença liberada no passo 19)"},"f-emp":{"role":"flow","summary":"Tipos de lançamento: EMPENHO e EMPENHO_ANULACAO"},"f-liq":{"role":"flow","summary":"Tipos de lançamento: LIQUIDACAO e RETENCAO"},"f-pag":{"role":"flow","summary":"Tipos de lançamento: PAGAMENTO"},"f-fech":{"role":"flow","summary":"Tipos de lançamento: RESTO_A_PAGAR e RESERVA_VENCIMENTO"},"f-est":{"role":"flow","summary":"Tipos de lançamento: o mesmo tipo do lançamento original, com sinal inverso e estorna_lancamento_id"}}</script>
+    <script id="archify-explanations-data" type="application/json">{"contabil":"O controle do orçamento ficará no sistema contábil, com o Financeiro. Lá ficarão a dotação, os créditos adicionais, os restos a pagar e a virada do exercício. O empenho será emitido lá e assinado fora do módulo. O contador assinará a nota de empenho.","financeiro":"O Financeiro cuidará do orçamento como faz hoje. Ele informará ao módulo o número da reserva e o número do empenho. Ele também liquidará e pagará a despesa na tela de Despesas do ERP.","reserva":"No passo 12, o módulo guardará o número da reserva que o Financeiro informar. O módulo não lançará a reserva nem calculará saldo. O módulo também não terá estorno de reserva, porque o número virá do Financeiro.","empenho":"No passo 25b, o módulo guardará o número do empenho que o Financeiro informar. O empenho será emitido no sistema contábil e assinado fora do módulo. A nota de empenho dependerá das cotações de preço. O papel do módulo na nota, além de guardar o número, ainda não está decidido. A pergunta irá ao responsável no plano do incremento 4.","aceite":"Quando o fiscal aceitar a nota, o módulo criará a despesa aberta no ERP pela porta Pagador. No contrato mensal, o módulo criará uma despesa por mês. Isso valerá enquanto o comando de despesas recorrentes do ERP estiver desligado. O módulo guardará a referência da despesa e lerá a baixa pela mesma porta. O módulo nunca gravará o pagamento.","bem":"No passo 33a, o módulo registrará a nota e os bens no ERP pela porta Patrimonio. Uma nota sem bem será recusada. Só depois que a gravação terminar, o módulo pedirá o aviso ao Patrimônio pela porta Notificador. Assim, nenhum aviso sairá sobre bens que voltaram atrás.","dados":"O módulo guardará só números e referências: o número da reserva, o número do empenho, a referência da despesa no ERP e a referência da compra no Patrimônio. Cada número ficará na tabela do incremento que o usar. Não haverá livro do orçamento, view de saldo nem painel orçamentário no módulo.","pagador":"A porta Pagador criará a despesa aberta no ERP. O adaptador validará os dados e chamará o DespesaService do ERP, sem mudar o código do Financeiro. A categoria da despesa virá da porta Rubricas. A criação rodará dentro da gravação do aceite. Se o aceite voltar atrás, a despesa sumirá junto. A porta também lerá a situação da despesa: aberta, paga ou cancelada.","patrimonio":"A porta Patrimonio registrará no ERP a nota recebida e criará os bens dela. O adaptador chamará os services do Patrimônio na mesma ordem da tela de compras do ERP. O código do ERP não mudará. Uma falha do ERP voltará ao módulo como NotaRecusada.","notificador":"A porta Notificador mandará o aviso ao Patrimônio. O módulo chamará a porta só depois que a gravação do passo 33a terminar.","telaDespesas":"O Financeiro liquidará e pagará a despesa na tela de Despesas do ERP, como faz hoje (passos 34 e 35). A liquidação e a ordem de pagamento ficarão fora do módulo.","despesa":"A despesa nascerá aberta (AB). O Financeiro a marcará como paga (PG) ou cancelada (CA). O módulo só lerá a situação, a data do pagamento e o valor pago.","compraBens":"O ERP guardará a compra em historico_compra e os bens em patrimonio. Cada bem nascerá disponível. O módulo guardará a referência da compra.","aviso":"O setor de Patrimônio receberá um e-mail sobre os bens novos da nota."}</script>
+    <script id="archify-payloads-data" type="application/json">{"f-empenho-assinado":{"role":"flow","summary":"O empenho será emitido no sistema contábil e assinado fora do módulo"},"f-despesa-nota":{"role":"flow","summary":"Categoria, credor, vencimento, descrição e valor. Uma despesa por mês no contrato mensal"},"f-baixa-lida":{"role":"flow","summary":"Situação, data do pagamento e valor pago. O módulo não grava o pagamento"}}</script>
 
     <script id="archify-i18n-data" type="application/json">{"locale":"pt-BR","messages":{"viewer.kind.frontend":"Frontend","viewer.kind.backend":"Backend","viewer.kind.database":"Banco de dados","viewer.kind.cloud":"Nuvem","viewer.kind.security":"Segurança","viewer.kind.messagebus":"Barramento de mensagens","viewer.kind.external":"Externo","viewer.kind.neutral":"Neutro","viewer.kind.node":"Nó","viewer.kind.start":"Início","viewer.kind.active":"Ativo","viewer.kind.waiting":"Aguardando","viewer.kind.decision":"Decisão","viewer.kind.success":"Sucesso","viewer.kind.failure":"Falha","viewer.toolbar.actions":"Ações do diagrama","viewer.diagnosis.button":"Análise de código","viewer.diagnosis.title":"Diagnóstico da arquitetura","viewer.diagnosis.local":"Roda localmente","viewer.diagnosis.starMapTitle":"Mapa radial","viewer.diagnosis.starMap":"Explore as dependências entre arquivos e funções num mapa radial.","viewer.diagnosis.modelTitle":"Modelo 3D girável","viewer.diagnosis.model":"Gire um modelo 3D para ver como os módulos se ligam.","viewer.diagnosis.countsTitle":"Problemas por componente","viewer.diagnosis.counts":"Veja quantos problemas cada componente deste diagrama tem, as áreas mais congestionadas, os ciclos de dependência e as dependências que o diagrama não mostra.","viewer.diagnosis.findingsTitle":"Fonte e correções por IA","viewer.diagnosis.findings":"Abra o código de cada achado e entregue-o a uma IA como tarefa de correção.","viewer.diagnosis.ask":"Peça ao seu assistente de IA:","viewer.diagnosis.prompt":"Crie um diagrama de arquitetura deste projeto e inicie o diagnóstico da arquitetura.","viewer.diagnosis.copy":"Copiar o pedido","viewer.theme.toggle.title":"Alternar tema (T)","viewer.theme.toggle":"Alternar tema de cores","viewer.theme.dark":"Escuro","viewer.theme.light":"Claro","viewer.preset.choose.title":"Escolher estilo visual (S alterna)","viewer.preset.choose":"Escolher estilo visual","viewer.preset.style":"Estilo","viewer.preset.menu":"Estilo visual","viewer.preset.identity":"Identidade visual","viewer.preset.cycles":"S alterna","viewer.preset.classic":"Clássico","viewer.preset.classic.short":"Clássico","viewer.preset.classic.hint":"Padrão técnico estável","viewer.preset.flow":"Fluxo de Sinal","viewer.preset.flow.short":"Fluxo","viewer.preset.flow.hint":"Apresentação com foco em movimento","viewer.preset.blueprint":"Planta","viewer.preset.blueprint.hint":"Revisão de engenharia","viewer.preset.editorial":"Editorial","viewer.preset.editorial.hint":"Notas de publicação e lançamento","viewer.preset.badge.signalFlow":"FLUXO DE SINAL","viewer.preset.badge.blueprint":"PLANTA / REV 01","viewer.preset.badge.editorial":"EDITORIAL / NOTA DE CAMPO","viewer.preset.badge.editorialPlate":"ARCHIFY / PLACA 04","viewer.preset.current":"Estilo visual: {style}. Escolher estilo visual","viewer.motion.live":"Ao vivo","viewer.motion.still":"Estático","viewer.motion.pause":"Pausar movimento","viewer.motion.resume":"Retomar movimento","viewer.motion.reduced":"Movimento pausado pela preferência de movimento reduzido","viewer.motion.hidden":"Movimento pausado enquanto esta página está oculta","viewer.motion.yielding":"Pausar movimento; cedendo atualmente a {owner}","viewer.motion.yielding.title":"Pré-visualização ao vivo ativada · cedendo a {owner}","viewer.owner.route":"Sonda de Rota","viewer.owner.lens":"Lente Semântica","viewer.owner.relationship":"Pré-visualização de Relação","viewer.owner.intent":"Rastreamento de Intenção","viewer.owner.focus":"foco semântico","viewer.owner.legend":"pré-visualização da legenda","viewer.owner.reader":"interação do leitor","viewer.present.enter":"Entrar no palco de apresentação","viewer.present.enter.title":"Palco de apresentação (F)","viewer.present.exit":"Sair do palco de apresentação","viewer.present.exit.title":"Sair do palco de apresentação (F ou Escape)","viewer.present.present":"Apresentar","viewer.present.exit.label":"Sair","viewer.export.button":"Exportar","viewer.export.button.title":"Exportar diagrama (E)","viewer.export.diagram":"Exportar diagrama","viewer.export.menu":"Exportar","viewer.export.subtitle":"Saídas portáteis e limpas","viewer.export.share":"Compartilhar","viewer.export.shareCard":"Cartão de Compartilhamento","viewer.export.routeShareCard":"Cartão de Compartilhamento de Rota","viewer.export.reachShareCard":"Cartão de Compartilhamento de Alcance","viewer.export.copyDiagram":"Copiar diagrama","viewer.export.clipboardPng":"PNG para a área de transferência","viewer.export.raster":"Imagens raster","viewer.export.image":"Imagem","viewer.export.lossless":"Imagem sem perdas","viewer.export.compact":"Imagem compacta","viewer.export.modern":"Imagem moderna","viewer.export.vectorMotion":"Vetor e movimento","viewer.export.vectorMotion.heading":"Vetor e movimento","viewer.export.editable":"Vetor editável","viewer.export.svg.auto":"SVG · Automático","viewer.export.svg.auto.hint":"Segue o tema da página","viewer.export.svg.light":"SVG · Claro","viewer.export.svg.light.hint":"Sempre claro","viewer.export.svg.dark":"SVG · Escuro","viewer.export.svg.dark.hint":"Sempre escuro","viewer.export.motion6s":"Movimento de 6s","viewer.export.unsupported":"Não suportado por este navegador","viewer.export.clipboardUnsupported":"Este navegador não suporta gravação de imagem na área de transferência","viewer.export.clipboardUnsupported.short":"Gravação de imagem na área de transferência não suportada neste navegador.","viewer.export.motionUnavailable":"Captura de movimento indisponível neste navegador","viewer.export.webmUnavailable":"WebM indisponível neste navegador","viewer.export.failed":"Falha na exportação: {message}","viewer.export.unknownVariant":"Variante de Cartão de Compartilhamento desconhecida: {variant}","viewer.export.routeRequired":"Trace uma rota antes de exportar um Cartão de Compartilhamento de Rota","viewer.export.reachRequired":"Trace o alcance definido antes de exportar um Cartão de Compartilhamento de Alcance","viewer.export.unknown":"desconhecido","viewer.export.routeFailed":"Falha ao exportar o Cartão de Compartilhamento de Rota: {message}","viewer.export.reachFailed":"Falha ao exportar o Cartão de Compartilhamento de Alcance: {message}","viewer.export.copyFailed":"Falha ao copiar: {message}","viewer.export.copiedPng":"PNG copiado para a área de transferência","viewer.export.downloadedRoute":"Cartão de Compartilhamento de Rota baixado","viewer.export.downloadedReach":"Cartão de Compartilhamento de Alcance baixado","viewer.export.downloadedWebm":"WebM baixado","viewer.export.recording":"Gravando 6 segundos de movimento…","viewer.export.card.routeSummary.one":"Rota: {source} → {target} · {count} salto direcionado","viewer.export.card.routeSummary.other":"Rota: {source} → {target} · {count} saltos direcionados","viewer.export.card.reachSummary":"{direction} definido a partir de {origin} · {nodes} · {links} · máx {hops}","viewer.export.card.node.one":"{count} nó","viewer.export.card.node.other":"{count} nós","viewer.export.card.link.one":"{count} conexão","viewer.export.card.link.other":"{count} conexões","viewer.export.card.hop.one":"{count} salto","viewer.export.card.hop.other":"{count} saltos","viewer.export.card.routeBadge":"ARCHIFY · ROTA · {hops}","viewer.export.card.reachBadge":"ARCHIFY · ALCANCE {direction}","viewer.export.direction.upstream":"Upstream","viewer.export.direction.downstream":"Downstream","viewer.export.error.canvasUnavailable":"Canvas indisponível para {label}","viewer.export.error.contextUnavailable":"Contexto de canvas 2D indisponível para {label}","viewer.export.error.toBlobUnavailable":"canvas.toBlob indisponível para {label}","viewer.export.error.toBlobNull":"canvas.toBlob não retornou dados para {label}","viewer.export.error.variantsCombined":"As variantes do Cartão de Compartilhamento não podem ser combinadas","viewer.export.error.viewerState":"A exportação do Cartão de Compartilhamento não conseguiu remover o estado temporário do visualizador","viewer.export.error.routeState":"A exportação do Cartão de Rota não conseguiu preservar a rota resolvida com segurança","viewer.export.error.reachState":"A exportação do Cartão de Alcance não conseguiu preservar o alcance definido com segurança","viewer.export.error.webmRequirements":"A exportação de movimento em WebM requer uma animação de rastreamento e suporte a MediaRecorder no navegador","viewer.export.error.mediaRecorder":"Falha no MediaRecorder","viewer.export.error.emptyWebm":"O MediaRecorder produziu um WebM vazio","viewer.export.error.webmBackground":"Não foi possível carregar o plano de fundo SVG para a exportação em WebM","viewer.guide.title":"Explore este sistema","viewer.focus.selectedNodes":"{count} nós selecionados","viewer.guide.eyebrow":"Guia do diagrama","viewer.guide.close":"Fechar guia do diagrama","viewer.guide.inspecting":"Inspecionando semântica compilada","viewer.guide.actions":"Ações de exploração do diagrama","viewer.guide.find":"Encontrar qualquer nó","viewer.guide.find.hint":"Pesquise rótulos, responsabilidades, tipos e IDs estáveis.","viewer.guide.route":"Traçar uma rota","viewer.guide.route.aria":"Traçar uma rota direcionada","viewer.guide.route.hint":"Descubra como dois nós semânticos se conectam na direção definida.","viewer.guide.map":"Ver o sistema inteiro","viewer.guide.map.hint":"Abra o Radar Semântico com uma janela de visualização ativa e nós estáveis.","viewer.guide.lens":"Comparar tipos semânticos","viewer.guide.lens.hint":"Conte papéis, revele seu tráfego e compare links diretos definidos.","viewer.guide.present":"Entrar no Palco de Apresentação","viewer.guide.present.hint":"Dê ao diagrama ao vivo a janela de visualização inteira sem alterar a exportação.","viewer.guide.shortcuts":"Atalhos de teclado adicionais","viewer.guide.shortcut.export":"Exportar","viewer.guide.shortcut.theme":"Tema","viewer.guide.shortcut.style":"Estilo","viewer.guide.shortcut.reset":"Redefinir","viewer.guide.shortcut.zoomIn":"Ampliar","viewer.guide.shortcut.zoomOut":"Reduzir","viewer.guide.shortcut.close":"Fechar","viewer.guide.credit":"Diagrama interativo","viewer.guide.star":"Estrela","viewer.feedback.label":"Feedback e apoio","viewer.feedback.tagline":"Transforme tudo o que você quer entender, planejar ou compartilhar em um visual interativo.","viewer.feedback.trigger":"Feedback","viewer.feedback.issue":"Abrir uma issue","viewer.feedback.issueHint":"Relatar um erro ou sugestão","viewer.feedback.email":"Enviar e-mail","viewer.feedback.copyEmail":"Copiar endereço de e-mail","viewer.feedback.starPrompt":"Gostou do diagrama?","viewer.feedback.star":"Dar Star","viewer.feedback.starLabel":"Marcar com estrela","viewer.feedback.starTitle":"Marcar com estrela","viewer.feedback.starBody":"Obrigado pelo apoio.","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} nó semântico","viewer.guide.fact.node.other":"{count} nós semânticos","viewer.guide.fact.relationship.one":"{count} relação","viewer.guide.fact.relationship.other":"{count} relações","viewer.guide.open":"Abrir guia do diagrama","viewer.finder.title":"Encontrar um nó","viewer.finder.close":"Fechar buscador de nós","viewer.finder.placeholder":"Pesquisar rótulos ou IDs","viewer.finder.search":"Pesquisar nós do diagrama","viewer.finder.results":"Nós do diagrama","viewer.finder.empty":"Nenhum nó correspondente","viewer.finder.result.focus":"Focar {label}","viewer.finder.result.routeStart":"Escolher {label} como início da rota","viewer.finder.result.routeTarget":"Escolher {label} como destino da rota, {links}","viewer.finder.status.empty":"Nenhum nó correspondente","viewer.finder.status.count.one":"{count} nó correspondente","viewer.finder.status.count.other":"{count} nós correspondentes","viewer.finder.noun.nodes":"nós","viewer.finder.link.one":"{count} conexão","viewer.finder.link.other":"{count} conexões","viewer.finder.result.focus.one":"Focar {label}, {count} conexão relacionada","viewer.finder.result.focus.other":"Focar {label}, {count} conexões relacionadas","viewer.finder.status.filtered":"{visible} de {available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"Passaporte semântico","viewer.passport.metadata":"Metadados do nó","viewer.passport.evidence":"Evidência de origem verificada","viewer.passport.verified":"Origem verificada","viewer.passport.verificationScope":"Verificado com o Git local na revisão fixada. O acesso remoto não foi verificado.","viewer.passport.payload":"Carga útil","viewer.passport.payload.role.request":"Requisição","viewer.passport.payload.role.response":"Resposta","viewer.passport.payload.role.flow":"Fluxo","viewer.passport.payload.diff":"{added} adicionados · {removed} removidos · {modified} alterados · {unchanged} inalterados","viewer.passport.payload.unchanged":"{count} campos inalterados","viewer.passport.payload.sample":"Carga útil de exemplo (somente leitura)","viewer.passport.payload.after":"Carga útil após esta mudança (somente leitura)","viewer.passport.payload.before":"Carga útil antes desta mudança (somente leitura)","viewer.passport.payload.field.added":"Adicionado {path}: {after}","viewer.passport.payload.field.removed":"Removido {path}: {before}","viewer.passport.payload.field.modified":"Alterado {path}: {before} → {after}","viewer.passport.payload.field.unchanged":"{path}: {after}","viewer.passport.reach":"Alcance definido","viewer.passport.reach.trace":"Traçar alcançabilidade definida","viewer.passport.upstream":"Upstream","viewer.passport.downstream":"Downstream","viewer.passport.upstream.trace":"Traçar alcançabilidade definida upstream","viewer.passport.downstream.trace":"Traçar alcançabilidade definida downstream","viewer.passport.close":"Fechar passaporte semântico","viewer.passport.move":"Mover o passaporte. Arraste, use as setas ou tecle Home para voltar à posição.","viewer.passport.copy":"Copiar link","viewer.passport.copy.focus":"Copiar link do nó em foco","viewer.passport.relations":"Relações","viewer.passport.relations.show":"Mostrar relações conectadas","viewer.passport.relations.hide":"Ocultar relações conectadas","viewer.passport.relations.list":"Relações conectadas","viewer.passport.copyRelation":"Copiar relação","viewer.passport.copyNode":"Copiar nó","viewer.passport.copyPinned":"Copiar link da relação fixada","viewer.passport.copySource":"Copiar link do nó de origem","viewer.passport.copy.focused.success":"Link do nó em foco copiado","viewer.passport.copy.pinned.success":"Link da relação fixada copiado","viewer.passport.copy.focused.failed":"Não foi possível copiar o link do nó em foco","viewer.passport.copy.pinned.failed":"Não foi possível copiar o link da relação fixada","viewer.passport.relationship.none":"Nenhuma relação conectada","viewer.passport.relationship.count.one":"{count} relação","viewer.passport.relationship.count.other":"{count} relações","viewer.passport.relationship.show.one":"Mostrar {count} relação conectada","viewer.passport.relationship.show.other":"Mostrar {count} relações conectadas","viewer.passport.relationship.summary":"{out} de saída · {in} de entrada{loops}","viewer.passport.relationship.loops":" · {count} laço","viewer.passport.relationship.explorer":"Explorador de relações diretas","viewer.passport.relationship.help":"Use as setas para explorar relações. Pressione Enter ou Espaço para fixar detalhes; Escape limpa.","viewer.passport.relationship.loopsBack":"retorna em laço","viewer.passport.relationship.connectsTo":"conecta-se a","viewer.passport.relationship.connectsFrom":"conecta-se de","viewer.passport.relationship.pinned":"Relação fixada · {from} → {to} · {label}","viewer.passport.relationship.inspect":"Inspecionar relação {index} de {total}: {from} para {to}, {label}. Pressione Enter para detalhes.","viewer.passport.relationship.group.out":"Saída","viewer.passport.relationship.group.in":"Entrada","viewer.passport.relationship.group.loop":"Laços próprios","viewer.passport.relationship.row":"{group}: {relationship}, {neighbor}","viewer.passport.relationship.direction.out":"SAÍDA →","viewer.passport.relationship.direction.in":"← ENTRADA","viewer.passport.relationship.direction.loop":"LAÇO","viewer.passport.sourceCount.one":"{count} referência de origem verificada","viewer.passport.sourceCount.other":"{count} referências de origem verificadas","viewer.passport.repository.open":"Abrir revisão verificada do repositório {revision}","viewer.passport.source.open":"Abrir origem verificada {path} na revisão {revision}","viewer.passport.source.openLink":"Abrir ↗","viewer.passport.reach.upstream.one":"Traçar {count} nó definido upstream","viewer.passport.reach.upstream.other":"Traçar {count} nós definidos upstream","viewer.passport.reach.downstream.one":"Traçar {count} nó definido downstream","viewer.passport.reach.downstream.other":"Traçar {count} nós definidos downstream","viewer.passport.reach.noUpstream":"Nenhum nó definido upstream","viewer.passport.reach.noDownstream":"Nenhum nó definido downstream","viewer.passport.reach.status":"{direction} · {nodes} nós · {links} conexões · máx {hops} saltos","viewer.route.eyebrow":"Sonda de rota","viewer.route.start":"Escolher um nó inicial","viewer.route.start.find":"Encontrar início","viewer.route.start.find.aria":"Encontrar um início de rota","viewer.route.copy":"Copiar link","viewer.route.copy.aria":"Copiar link da rota traçada","viewer.route.clear":"Limpar","viewer.route.clear.aria":"Limpar sonda de rota","viewer.route.traced":"Rota traçada","viewer.route.pickTwo":"Escolha dois nós semânticos no diagrama","viewer.route.pickOne":"Escolha um nó semântico no diagrama","viewer.route.controls":"Controles da jornada de rota","viewer.route.previous":"Posição anterior da rota","viewer.route.play":"Reproduzir jornada de rota","viewer.route.pause":"Pausar jornada de rota","viewer.route.replay":"Reproduzir jornada de rota novamente","viewer.route.next":"Próxima posição da rota","viewer.route.journey":"Jornada","viewer.route.pause.label":"Pausar","viewer.route.replay.label":"Repetir","viewer.route.overview":"Visão geral","viewer.route.overview.aria":"Mostrar visão geral completa da rota","viewer.route.instructions":"Escolha a origem e depois o destino. A direção importa.","viewer.route.destination":"Escolher um destino a partir de {label}","viewer.route.destination.find":"Encontrar destino","viewer.route.destination.find.aria":"Encontrar um destino de rota alcançável","viewer.route.differentDestination":"Escolher um destino diferente","viewer.route.distinct":"Uma rota precisa de dois nós semânticos distintos.","viewer.route.unreachable":"Nenhuma rota direcionada para {label}","viewer.route.unreachable.detail":"{target} não é alcançável a partir de {source}. Escolha um destino destacado.","viewer.route.start.instructions":"Selecione a origem. O próximo passo revelará apenas destinos direcionados.","viewer.route.copy.success":"Link da rota traçada copiado","viewer.route.copy.failed":"Não foi possível copiar o link da rota traçada","viewer.route.position":"Posição {index} de {total} na rota: {label}","viewer.route.step":"Passo {index} de {total} · {phase} · {label}","viewer.route.motionRequired":"A jornada automática requer movimento Ao vivo","viewer.route.trigger.clear":"Limpar rota traçada","viewer.route.overview.status":"{nodes} · {hops} · rota mais curta definida","viewer.route.overview.node.one":"{count} nó","viewer.route.overview.node.other":"{count} nós","viewer.route.overview.hop.one":"{count} salto direcionado","viewer.route.overview.hop.other":"{count} saltos direcionados","viewer.route.phase.playing":"Reproduzindo","viewer.route.phase.complete":"Concluído","viewer.route.phase.inspecting":"Inspecionando","viewer.route.destination.count.one":"{count} destino direcionado disponível. Escolha um nó destacado.","viewer.route.destination.count.other":"{count} destinos direcionados disponíveis. Escolha um nó destacado.","viewer.route.noOutgoing":"Nenhuma rota de saída começa aqui. Limpe e escolha outra origem.","viewer.route.result.title":"{source} até {target}","viewer.route.finder.source.title":"Escolher início da rota","viewer.route.finder.source.placeholder":"Pesquisar origens de rota","viewer.route.finder.source.empty":"Nenhuma origem de rota correspondente","viewer.route.finder.source.results":"Nós que podem iniciar uma rota","viewer.route.finder.source.noun":"origens de rota","viewer.route.finder.source.badge":"início","viewer.route.finder.target.title":"Destino a partir de {label}","viewer.route.finder.target.placeholder":"Pesquisar destinos alcançáveis","viewer.route.finder.target.empty":"Nenhum destino alcançável correspondente","viewer.route.finder.target.results":"Destinos de rota alcançáveis","viewer.route.finder.target.noun":"destinos alcançáveis","viewer.route.hop.one":"{count} salto","viewer.route.hop.other":"{count} saltos","viewer.lens.eyebrow":"Lente semântica","viewer.lens.title":"Comparar papéis do sistema","viewer.lens.close":"Fechar lente semântica","viewer.lens.instruction":"Escolha até dois tipos semânticos. Um revela seu tráfego real; dois comparam apenas relações diretas definidas.","viewer.lens.kinds":"Tipos semânticos","viewer.lens.choose":"Escolha um tipo para inspecionar seus nós e relações que o tocam.","viewer.lens.copy":"Copiar link da lente semântica","viewer.lens.clear":"Limpar lente semântica","viewer.lens.open":"Abrir lente semântica","viewer.lens.openActive":"Abrir lente semântica ativa","viewer.lens.legend":"Legenda semântica","viewer.lens.legend.inspect.one":"Inspecionar {label}, {count} nó","viewer.lens.legend.inspect.other":"Inspecionar {label}, {count} nós","viewer.lens.kind.count.one":"{label}, {count} nó","viewer.lens.kind.count.other":"{label}, {count} nós","viewer.lens.compare.one":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} relação direta","viewer.lens.compare.other":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} relações diretas","viewer.lens.single":"{nodes} · {relationships} · nós conectados permanecem visíveis","viewer.lens.node.one":"{count} nó {label}","viewer.lens.node.other":"{count} nós {label}","viewer.lens.relationship.one":"{count} relação que toca","viewer.lens.relationship.other":"{count} relações que tocam","viewer.radar.title":"Radar semântico","viewer.radar.building":"Construindo visão geral","viewer.radar.openFull":"Abrir radar semântico completo","viewer.radar.open":"Abrir radar","viewer.radar.close":"Fechar radar semântico","viewer.radar.surface":"Visão geral do diagrama. Clique em um nó para focá-lo, ou use as setas para navegar.","viewer.radar.click":"Clicar no nó","viewer.radar.drag":"Arrastar para navegar","viewer.radar.space":"O radar semântico precisa de mais espaço no MAPA.","viewer.radar.nodes":"Nós do radar do diagrama semântico","viewer.radar.focus":"Focar {label} a partir do Radar Semântico","viewer.radar.status":"{count} nós · {viewport}","viewer.radar.fullMap":"{count} nós · mapa completo","viewer.radar.compacted":"Radar compactado para não cobrir o Passaporte Semântico ou os controles do MAPA.","viewer.radar.cancelWaiting":"Cancelar radar semântico aguardando mais espaço no MAPA","viewer.radar.needsSpace":"O radar semântico precisa de mais espaço visível no MAPA","viewer.radar.viewport.full":"mapa completo","viewer.radar.viewport.width":"{percent}% de largura","viewer.radar.viewport.scale":"{percent}% da janela de visualização","viewer.nav.controls":"Controles de visualização do diagrama","viewer.nav.route":"Traçar uma rota direcionada","viewer.nav.route.title":"Traçar rota (R)","viewer.nav.route.short":"ROTA","viewer.nav.radar":"Abrir radar semântico","viewer.nav.radar.title":"Radar semântico (M)","viewer.nav.radar.short":"MAPA","viewer.nav.lens":"Abrir lente semântica","viewer.nav.lens.title":"Lente semântica (L)","viewer.nav.lens.short":"LENTE","viewer.nav.find":"Encontrar um nó","viewer.nav.find.title":"Encontrar um nó (/)","viewer.outline.title":"Índice dos nós","viewer.rail.show":"Notas e índice","viewer.rail.controls":"Painel lateral","viewer.rail.collapse":"Recolher o painel lateral","viewer.rail.bottom":"Mover o painel para baixo do diagrama","viewer.rail.right":"Mover o painel para o lado do diagrama","viewer.nav.guide":"Abrir guia do diagrama","viewer.nav.guide.title":"Guia do diagrama (?)","viewer.nav.zoomOut":"Reduzir","viewer.nav.zoomOut.title":"Reduzir (-)","viewer.nav.reset":"Redefinir visualização do diagrama","viewer.nav.reset.title":"Redefinir visualização (0)","viewer.nav.read":"LEITURA","viewer.nav.zoomIn":"Ampliar","viewer.nav.zoomIn.title":"Ampliar (+)","viewer.nav.camera":"{hint}. Redefinir visualização do diagrama","viewer.nav.camera.title":"{semantic}{hint} · redefinir visualização (0)","viewer.nav.camera.semantic":"Câmera semântica ativa · ","viewer.nav.level.map":"MAPA","viewer.nav.level.read":"LEITURA","viewer.nav.level.full":"COMPLETO","viewer.nav.level.auto":"AUTO","viewer.nav.detail.map":"Amplie para revelar rótulos de relações e contexto do nó","viewer.nav.detail.read":"Amplie novamente para revelar tags e anotações","viewer.nav.detail.full":"Detalhe completo do diagrama","viewer.intent.summary":"{label}. {out} de saída, {in} de entrada{loops}. {total} conexões. Pressione Enter para detalhes.","viewer.intent.loops":", {count} laço próprio","viewer.common.copied":"Copiado","viewer.common.copyFailed":"Falha ao copiar","viewer.common.copyLink":"Copiar link","viewer.common.clear":"Limpar","viewer.common.close":"Fechar","viewer.passport.explain":"Explicar","viewer.passport.explain.show":"Mostrar a explicação deste nó","viewer.passport.explanation":"Explicação","viewer.passport.explanation.back":"Explicação de {label}. Ative para voltar ao passaporte","viewer.passport.explanation.backLink":"Voltar ao passaporte","viewer.passport.drilldowns":"Diagramas filhos","viewer.passport.drilldowns.list":"Abrir um diagrama filho","viewer.passport.drilldowns.hint":"Ctrl+clique ou clique duplo abre o primeiro","viewer.passport.drilldowns.open":"Abrir {label}","viewer.passport.back":"Voltar ao diagrama pai","viewer.passport.back.aria":"Voltar ao diagrama pai","viewer.nav.back":"Voltar","viewer.nav.back.title":"Voltar ao diagrama pai"}}</script>
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PLACA 04">
-      <svg viewBox="0 0 1068 746" data-reader-fit="intrinsic-height" role="img" lang="pt-BR" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="stream">
-        <title id="archify-diagram-title">O dinheiro de uma compra: da dotação ao pagamento</title>
+      <svg viewBox="0 0 1068 740" data-reader-fit="intrinsic-height" role="img" lang="pt-BR" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="stream">
+        <title id="archify-diagram-title">O dinheiro de uma compra: a parte do módulo e a do Financeiro</title>
         <desc id="archify-diagram-description">Diagrama de fluxo de dados do sistema de compras do CRECI-ES.</desc>
         <!-- Definitions -->
         <defs>
@@ -6151,244 +6151,278 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Data Stages -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="0" x="16" y="46" width="168" height="626" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="100" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">01 / ERP, pela ponte</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="0" x="16" y="46" width="168" height="620" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="100" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">01 / Fora do módulo</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="1" x="231" y="46" width="168" height="626" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="315" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">02 / Ato no fluxo</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="1" x="231" y="46" width="168" height="620" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="315" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">02 / Ato no módulo</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="2" x="446" y="46" width="168" height="626" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="530" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">03 / Trava</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="2" x="446" y="46" width="168" height="620" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="530" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">03 / Dado no módulo</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="3" x="661" y="46" width="168" height="626" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="745" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">04 / Livro-razão</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="3" x="661" y="46" width="168" height="620" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="745" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">04 / Porta da ponte</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="4" x="876" y="46" width="168" height="626" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="960" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">05 / Saldo e painel</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="4" x="876" y="46" width="168" height="620" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="960" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">05 / ERP</text>
 
         <!-- Flow paths -->
-        <path data-edge-from="dotacao" data-edge-to="trava" data-edge-label="DOTACAO_INICIAL" data-edge-key="0" data-edge-id="f-dot" data-composition-points="371,157;422.5,157;422.5,349;474,349" d="M 371 157 L 422.5 157 L 422.5 349 L 474 349" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="reserva" data-edge-to="trava" data-edge-label="RESERVA" data-edge-key="1" data-edge-id="f-res" data-composition-points="371,271;422.5,271;422.5,367;474,367" d="M 371 271 L 422.5 271 L 422.5 367 L 474 367" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="empenho" data-edge-to="trava" data-edge-label="EMPENHO" data-edge-key="2" data-edge-id="f-emp" data-composition-points="371,385;474,385" d="M 371 385 L 474 385" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="liquidacao" data-edge-to="trava" data-edge-label="LIQUIDACAO" data-edge-key="3" data-edge-id="f-liq" data-composition-points="371,499;422.5,499;422.5,403;474,403" d="M 371 499 L 422.5 499 L 422.5 403 L 474 403" class="a-emphasis" data-animate="edge" style="--step:3" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="ordem" data-edge-to="trava" data-edge-label="PAGAMENTO" data-edge-key="4" data-edge-id="f-pag" data-composition-points="371,613;422.5,613;422.5,421;474,421" d="M 371 613 L 422.5 613 L 422.5 421 L 474 421" class="a-emphasis" data-animate="edge" style="--step:4" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="fechamento" data-edge-to="trava" data-edge-label="RESTO_A_PAGAR" data-edge-key="5" data-edge-id="f-fech" data-composition-points="689,157;637.5,157;637.5,367;586,367" d="M 689 157 L 637.5 157 L 637.5 367 L 586 367" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="estorno" data-edge-to="trava" data-edge-label="lançamento inverso" data-edge-key="6" data-edge-id="f-est" data-composition-points="689,613;637.5,613;637.5,403;586,403" d="M 689 613 L 637.5 613 L 637.5 403 L 586 403" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="ordem" data-edge-to="portaPagador" data-edge-label="despesa liquidada" data-edge-key="7" data-edge-id="f-despesa" data-composition-points="259,604;156,604" d="M 259 604 L 156 604" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="portaPagador" data-edge-to="ordem" data-edge-label="pagamento lido" data-edge-key="8" data-edge-id="f-pago" data-composition-points="156,622;259,622" d="M 156 622 L 259 622" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="trava" data-edge-to="razao" data-edge-label="insere" data-edge-key="9" data-edge-id="f-insere" data-composition-points="586,385;680,385" d="M 586 385 L 680 385" class="a-security" data-animate="edge" style="--step:9" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="razao" data-edge-to="saldo" data-edge-label="soma com sinal" data-edge-key="10" data-edge-id="f-soma" data-composition-points="810,385;904,385" d="M 810 385 L 904 385" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="saldo" data-edge-to="painel" data-edge-label="colunas da 5.16" data-edge-key="11" data-edge-id="f-col" data-composition-points="960,414;960,470" d="M 960 414 L 960 470" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="contabil" data-edge-to="financeiro" data-edge-label="empenho assinado" data-edge-key="0" data-edge-id="f-empenho-assinado" data-composition-points="100,186;100,242" d="M 100 186 L 100 242" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="financeiro" data-edge-to="reserva" data-edge-label="nº da reserva" data-edge-key="1" data-edge-id="f-num-reserva" data-composition-points="156,262;207.5,262;207.5,157;259,157" d="M 156 262 L 207.5 262 L 207.5 157 L 259 157" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="financeiro" data-edge-to="empenho" data-edge-label="nº do empenho" data-edge-key="2" data-edge-id="f-num-empenho" data-composition-points="156,280;259,280" d="M 156 280 L 259 280" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="reserva" data-edge-to="dados" data-edge-label="guarda o número" data-edge-key="3" data-edge-id="f-guarda-reserva" data-composition-points="371,148;474,148" d="M 371 148 L 474 148" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="empenho" data-edge-to="dados" data-edge-label="guarda o número" data-edge-key="4" data-edge-id="f-guarda-empenho" data-composition-points="371,271;422.5,271;422.5,166;474,166" d="M 371 271 L 422.5 271 L 422.5 166 L 474 166" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="aceite" data-edge-to="pagador" data-edge-label="despesa da nota" data-edge-key="5" data-edge-id="f-despesa-nota" data-composition-points="371,394;689,394" d="M 371 394 L 689 394" class="a-emphasis" data-animate="edge" style="--step:5" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="pagador" data-edge-to="despesa" data-edge-label="cria aberta (AB)" data-edge-key="6" data-edge-id="f-cria-despesa" data-composition-points="801,376;904,376" d="M 801 376 L 904 376" class="a-emphasis" data-animate="edge" style="--step:6" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="telaDespesas" data-edge-to="despesa" data-edge-label="liquida e paga" data-edge-key="7" data-edge-id="f-liquida-paga" data-composition-points="960,300;960,356" d="M 960 300 L 960 356" class="a-emphasis" data-animate="edge" style="--step:7" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="despesa" data-edge-to="pagador" data-edge-label="lê a baixa" data-edge-key="8" data-edge-id="f-le-baixa" data-composition-points="904,394;801,394" d="M 904 394 L 801 394" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="pagador" data-edge-to="aceite" data-edge-label="baixa lida" data-edge-key="9" data-edge-id="f-baixa-lida" data-composition-points="689,376;371,376" d="M 689 376 L 371 376" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="bem" data-edge-to="patrimonio" data-edge-label="nota e bens" data-edge-key="10" data-edge-id="f-nota-bens" data-composition-points="371,490;689,490" d="M 371 490 L 689 490" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="patrimonio" data-edge-to="compraBens" data-edge-label="compra e bens" data-edge-key="11" data-edge-id="f-compra-bens" data-composition-points="801,499;904,499" d="M 801 499 L 904 499" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="bem" data-edge-to="notificador" data-edge-label="pede o aviso" data-edge-key="12" data-edge-id="f-pede-aviso" data-composition-points="371,508;530,508;530,613;689,613" d="M 371 508 L 530 508 L 530 613 L 689 613" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="notificador" data-edge-to="aviso" data-edge-label="e-mail" data-edge-key="13" data-edge-id="f-email" data-composition-points="801,613;904,613" d="M 801 613 L 904 613" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
 
         <!-- Nodes -->
-        <g id="node-portaPagador" data-node-id="portaPagador" data-node-label="Porta Pagador" tabindex="0" role="button" aria-label="Focar Porta Pagador, DespesaService, 01 / ERP, pela ponte" aria-pressed="false" data-node-kind="external" data-node-sublabel="DespesaService" data-node-context="01 / ERP, pela ponte">
-          <title>Porta Pagador · DespesaService · 01 / ERP, pela ponte</title>
-          <rect x="44" y="584" width="112" height="58" rx="6" class="c-mask"/>
-          <rect x="44" y="584" width="112" height="58" rx="6" class="c-external" data-animate="node" style="--step:8" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(50 590) scale(0.6875)">
+        <g id="node-contabil" data-node-id="contabil" data-node-label="Sistema contábil" tabindex="0" role="button" aria-label="Focar Sistema contábil, fora do ERP, 01 / Fora do módulo" aria-pressed="false" data-node-kind="external" data-node-sublabel="fora do ERP" data-node-context="01 / Fora do módulo">
+          <title>Sistema contábil · fora do ERP · 01 / Fora do módulo</title>
+          <rect x="44" y="128" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="44" y="128" width="112" height="58" rx="6" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(50 134) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="102" y="605" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Porta Pagador</text>
-          <text data-detail="context" x="100" y="621" class="t-muted" font-size="7" text-anchor="middle">DespesaService</text>
+          <text data-node-label="" data-detail-anchor="" x="100" y="159" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Sistema contábil</text>
+          <text data-detail="context" x="100" y="172.4" class="t-muted" font-size="7" text-anchor="middle">fora do ERP</text>
         </g>
 
-        <g id="node-dotacao" data-node-id="dotacao" data-node-label="Dotação" tabindex="0" role="button" aria-label="Focar Dotação, e reformulações, 02 / Ato no fluxo" aria-pressed="false" data-node-kind="backend" data-node-sublabel="e reformulações" data-node-context="02 / Ato no fluxo">
-          <title>Dotação · e reformulações · 02 / Ato no fluxo</title>
+        <g id="node-financeiro" data-node-id="financeiro" data-node-label="Financeiro" tabindex="0" role="button" aria-label="Focar Financeiro, informa os números, 01 / Fora do módulo" aria-pressed="false" data-node-kind="external" data-node-sublabel="informa os números" data-node-context="01 / Fora do módulo">
+          <title>Financeiro · informa os números · 01 / Fora do módulo</title>
+          <rect x="44" y="242" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="44" y="242" width="112" height="58" rx="6" class="c-external" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(50 248) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="100" y="263" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Financeiro</text>
+          <text data-detail="context" x="100" y="279" class="t-muted" font-size="7" text-anchor="middle">informa os números</text>
+        </g>
+
+        <g id="node-reserva" data-node-id="reserva" data-node-label="Reserva" tabindex="0" role="button" aria-label="Focar Reserva, número (passo 12), 02 / Ato no módulo" aria-pressed="false" data-node-kind="backend" data-node-sublabel="número (passo 12)" data-node-context="02 / Ato no módulo">
+          <title>Reserva · número (passo 12) · 02 / Ato no módulo</title>
           <rect x="259" y="128" width="112" height="58" rx="6" class="c-mask"/>
-          <rect x="259" y="128" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <rect x="259" y="128" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(265 134) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="315" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Dotação</text>
-          <text data-detail="context" x="315" y="165" class="t-muted" font-size="7" text-anchor="middle">e reformulações</text>
+          <text data-node-label="" data-detail-anchor="" x="315" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Reserva</text>
+          <text data-detail="context" x="315" y="165" class="t-muted" font-size="7" text-anchor="middle">número (passo 12)</text>
         </g>
 
-        <g id="node-reserva" data-node-id="reserva" data-node-label="Reserva e ajuste" tabindex="0" role="button" aria-label="Focar Reserva e ajuste, passos 12 e 19, 02 / Ato no fluxo" aria-pressed="false" data-node-kind="backend" data-node-sublabel="passos 12 e 19" data-node-context="02 / Ato no fluxo">
-          <title>Reserva e ajuste · passos 12 e 19 · 02 / Ato no fluxo</title>
+        <g id="node-empenho" data-node-id="empenho" data-node-label="Empenho" tabindex="0" role="button" aria-label="Focar Empenho, número (passo 25b), 02 / Ato no módulo" aria-pressed="false" data-node-kind="backend" data-node-sublabel="número (passo 25b)" data-node-context="02 / Ato no módulo">
+          <title>Empenho · número (passo 25b) · 02 / Ato no módulo</title>
           <rect x="259" y="242" width="112" height="58" rx="6" class="c-mask"/>
-          <rect x="259" y="242" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <rect x="259" y="242" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(265 248) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="315" y="273" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Reserva e ajuste</text>
-          <text data-detail="context" x="315" y="286.4" class="t-muted" font-size="7" text-anchor="middle">passos 12 e 19</text>
+          <text data-node-label="" data-detail-anchor="" x="315" y="263" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Empenho</text>
+          <text data-detail="context" x="315" y="279" class="t-muted" font-size="7" text-anchor="middle">número (passo 25b)</text>
         </g>
 
-        <g id="node-empenho" data-node-id="empenho" data-node-label="Empenho" tabindex="0" role="button" aria-label="Focar Empenho, passo 25b, 02 / Ato no fluxo" aria-pressed="false" data-node-kind="backend" data-node-sublabel="passo 25b" data-node-context="02 / Ato no fluxo">
-          <title>Empenho · passo 25b · 02 / Ato no fluxo</title>
+        <g id="node-aceite" data-node-id="aceite" data-node-label="Aceite da nota" tabindex="0" role="button" aria-label="Focar Aceite da nota, pelo fiscal, 02 / Ato no módulo" aria-pressed="false" data-node-kind="backend" data-node-sublabel="pelo fiscal" data-node-context="02 / Ato no módulo">
+          <title>Aceite da nota · pelo fiscal · 02 / Ato no módulo</title>
           <rect x="259" y="356" width="112" height="58" rx="6" class="c-mask"/>
-          <rect x="259" y="356" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <rect x="259" y="356" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(265 362) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="315" y="377" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Empenho</text>
-          <text data-detail="context" x="315" y="393" class="t-muted" font-size="7" text-anchor="middle">passo 25b</text>
+          <text data-node-label="" data-detail-anchor="" x="320" y="377" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Aceite da nota</text>
+          <text data-detail="context" x="315" y="393" class="t-muted" font-size="7" text-anchor="middle">pelo fiscal</text>
         </g>
 
-        <g id="node-liquidacao" data-node-id="liquidacao" data-node-label="Liquidação" tabindex="0" role="button" aria-label="Focar Liquidação, e retenções (34), 02 / Ato no fluxo" aria-pressed="false" data-node-kind="backend" data-node-sublabel="e retenções (34)" data-node-context="02 / Ato no fluxo">
-          <title>Liquidação · e retenções (34) · 02 / Ato no fluxo</title>
+        <g id="node-bem" data-node-id="bem" data-node-label="Bem permanente" tabindex="0" role="button" aria-label="Focar Bem permanente, passo 33a, 02 / Ato no módulo" aria-pressed="false" data-node-kind="backend" data-node-sublabel="passo 33a" data-node-context="02 / Ato no módulo">
+          <title>Bem permanente · passo 33a · 02 / Ato no módulo</title>
           <rect x="259" y="470" width="112" height="58" rx="6" class="c-mask"/>
-          <rect x="259" y="470" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <rect x="259" y="470" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:10" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(265 476) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="315" y="491" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Liquidação</text>
-          <text data-detail="context" x="315" y="507" class="t-muted" font-size="7" text-anchor="middle">e retenções (34)</text>
+          <text data-node-label="" data-detail-anchor="" x="320" y="491" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Bem permanente</text>
+          <text data-detail="context" x="315" y="507" class="t-muted" font-size="7" text-anchor="middle">passo 33a</text>
         </g>
 
-        <g id="node-ordem" data-node-id="ordem" data-node-label="Pagamento" tabindex="0" role="button" aria-label="Focar Pagamento, ordem (passo 35), 02 / Ato no fluxo" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ordem (passo 35)" data-node-context="02 / Ato no fluxo">
-          <title>Pagamento · ordem (passo 35) · 02 / Ato no fluxo</title>
-          <rect x="259" y="584" width="112" height="58" rx="6" class="c-mask"/>
-          <rect x="259" y="584" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(265 590) scale(0.6875)">
+        <g id="node-dados" data-node-id="dados" data-node-label="Dados do módulo" tabindex="0" role="button" aria-label="Focar Dados do módulo, números e referências, 03 / Dado no módulo" aria-pressed="false" data-node-kind="database" data-node-sublabel="números e referências" data-node-tag="sem saldo" data-node-context="03 / Dado no módulo">
+          <title>Dados do módulo · números e referências · 03 / Dado no módulo · sem saldo</title>
+          <rect x="474" y="128" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="474" y="128" width="112" height="58" rx="6" class="c-database" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(480 129) scale(0.375)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="530" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Dados do módulo</text>
+          <text data-detail="context" x="530" y="165" class="t-muted" font-size="7" text-anchor="middle">números e referências</text>
+        <text data-detail="fine" x="530" y="175" class="t-database" font-size="7" text-anchor="middle">sem saldo</text>
+        </g>
+
+        <g id="node-pagador" data-node-id="pagador" data-node-label="Porta Pagador" tabindex="0" role="button" aria-label="Focar Porta Pagador, DespesaService, 04 / Porta da ponte" aria-pressed="false" data-node-kind="backend" data-node-sublabel="DespesaService" data-node-context="04 / Porta da ponte">
+          <title>Porta Pagador · DespesaService · 04 / Porta da ponte</title>
+          <rect x="689" y="356" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="689" y="356" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(695 362) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="315" y="605" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Pagamento</text>
-          <text data-detail="context" x="315" y="621" class="t-muted" font-size="7" text-anchor="middle">ordem (passo 35)</text>
+          <text data-node-label="" data-detail-anchor="" x="747" y="377" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Porta Pagador</text>
+          <text data-detail="context" x="745" y="393" class="t-muted" font-size="7" text-anchor="middle">DespesaService</text>
         </g>
 
-        <g id="node-fechamento" data-node-id="fechamento" data-node-label="Fechamento" tabindex="0" role="button" aria-label="Focar Fechamento, passo 42b, 04 / Livro-razão" aria-pressed="false" data-node-kind="backend" data-node-sublabel="passo 42b" data-node-context="04 / Livro-razão">
-          <title>Fechamento · passo 42b · 04 / Livro-razão</title>
-          <rect x="689" y="128" width="112" height="58" rx="6" class="c-mask"/>
-          <rect x="689" y="128" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(695 134) scale(0.6875)">
+        <g id="node-patrimonio" data-node-id="patrimonio" data-node-label="Porta Patrimonio" tabindex="0" role="button" aria-label="Focar Porta Patrimonio, nota e bens, 04 / Porta da ponte" aria-pressed="false" data-node-kind="backend" data-node-sublabel="nota e bens" data-node-context="04 / Porta da ponte">
+          <title>Porta Patrimonio · nota e bens · 04 / Porta da ponte</title>
+          <rect x="689" y="470" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="689" y="470" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:11" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(695 476) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="745" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Fechamento</text>
-          <text data-detail="context" x="745" y="165" class="t-muted" font-size="7" text-anchor="middle">passo 42b</text>
+          <text data-node-label="" data-detail-anchor="" x="745" y="501" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Porta Patrimonio</text>
+          <text data-detail="context" x="745" y="514.4" class="t-muted" font-size="7" text-anchor="middle">nota e bens</text>
         </g>
 
-        <g id="node-trava" data-node-id="trava" data-node-label="Trava RN-198" tabindex="0" role="button" aria-label="Focar Trava RN-198, antes de inserir, 03 / Trava" aria-pressed="false" data-node-kind="security" data-node-sublabel="antes de inserir" data-node-context="03 / Trava">
-          <title>Trava RN-198 · antes de inserir · 03 / Trava</title>
-          <rect x="474" y="128" width="112" height="514" rx="6" class="c-mask"/>
-          <rect x="474" y="128" width="112" height="514" rx="6" class="c-security" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(480 134) scale(0.6875)">
-            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
-            <path d="m5.8 8 1.5 1.5 3-3"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="530" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Trava RN-198</text>
-          <text data-detail="context" x="530" y="165" class="t-muted" font-size="7" text-anchor="middle">antes de inserir</text>
-        </g>
-
-        <g id="node-estorno" data-node-id="estorno" data-node-label="Estorno" tabindex="0" role="button" aria-label="Focar Estorno, lançamento inverso, 04 / Livro-razão" aria-pressed="false" data-node-kind="backend" data-node-sublabel="lançamento inverso" data-node-context="04 / Livro-razão">
-          <title>Estorno · lançamento inverso · 04 / Livro-razão</title>
+        <g id="node-notificador" data-node-id="notificador" data-node-label="Porta Notificador" tabindex="0" role="button" aria-label="Focar Porta Notificador, após a gravação, 04 / Porta da ponte" aria-pressed="false" data-node-kind="backend" data-node-sublabel="após a gravação" data-node-context="04 / Porta da ponte">
+          <title>Porta Notificador · após a gravação · 04 / Porta da ponte</title>
           <rect x="689" y="584" width="112" height="58" rx="6" class="c-mask"/>
-          <rect x="689" y="584" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <rect x="689" y="584" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(695 590) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="745" y="605" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Estorno</text>
-          <text data-detail="context" x="745" y="621" class="t-muted" font-size="7" text-anchor="middle">lançamento inverso</text>
+          <text data-node-label="" data-detail-anchor="" x="745" y="615" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Porta Notificador</text>
+          <text data-detail="context" x="745" y="628.4" class="t-muted" font-size="7" text-anchor="middle">após a gravação</text>
         </g>
 
-        <g id="node-razao" data-node-id="razao" data-node-label="Livro-razão" tabindex="0" role="button" aria-label="Focar Livro-razão, compras_orcamento_lancamentos, 04 / Livro-razão" aria-pressed="false" data-node-kind="database" data-node-sublabel="compras_orcamento_lancamentos" data-node-tag="só inserção" data-node-context="04 / Livro-razão">
-          <title>Livro-razão · compras_orcamento_lancamentos · 04 / Livro-razão · só inserção</title>
-          <rect x="680" y="356" width="130" height="58" rx="6" class="c-mask"/>
-          <rect x="680" y="356" width="130" height="58" rx="6" class="c-database" data-animate="node" style="--step:10" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(686 362) scale(0.6875)">
-            <ellipse cx="8" cy="4" rx="5" ry="2"/>
-            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="745" y="377" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Livro-razão</text>
-          <text data-detail="context" x="745" y="393" class="t-muted" font-size="7" text-anchor="middle">compras_orcamento_lancamentos</text>
-        <text data-detail="fine" x="745" y="403" class="t-database" font-size="7" text-anchor="middle">só inserção</text>
-        </g>
-
-        <g id="node-saldo" data-node-id="saldo" data-node-label="Saldo" tabindex="0" role="button" aria-label="Focar Saldo, view SQL por rubrica, 05 / Saldo e painel" aria-pressed="false" data-node-kind="database" data-node-sublabel="view SQL por rubrica" data-node-context="05 / Saldo e painel">
-          <title>Saldo · view SQL por rubrica · 05 / Saldo e painel</title>
-          <rect x="904" y="356" width="112" height="58" rx="6" class="c-mask"/>
-          <rect x="904" y="356" width="112" height="58" rx="6" class="c-database" data-animate="node" style="--step:11" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(910 362) scale(0.6875)">
-            <ellipse cx="8" cy="4" rx="5" ry="2"/>
-            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="960" y="377" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Saldo</text>
-          <text data-detail="context" x="960" y="393" class="t-muted" font-size="7" text-anchor="middle">view SQL por rubrica</text>
-        </g>
-
-        <g id="node-painel" data-node-id="painel" data-node-label="Painel orçamentário" tabindex="0" role="button" aria-label="Focar Painel orçamentário, do exercício, 05 / Saldo e painel" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="do exercício" data-node-context="05 / Saldo e painel">
-          <title>Painel orçamentário · do exercício · 05 / Saldo e painel</title>
-          <rect x="904" y="470" width="112" height="58" rx="6" class="c-mask"/>
-          <rect x="904" y="470" width="112" height="58" rx="6" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(910 476) scale(0.6875)">
+        <g id="node-telaDespesas" data-node-id="telaDespesas" data-node-label="Tela de Despesas" tabindex="0" role="button" aria-label="Focar Tela de Despesas, passos 34 e 35, 05 / ERP" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="passos 34 e 35" data-node-context="05 / ERP">
+          <title>Tela de Despesas · passos 34 e 35 · 05 / ERP</title>
+          <rect x="904" y="242" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="904" y="242" width="112" height="58" rx="6" class="c-frontend" data-animate="node" style="--step:7" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(910 248) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="960" y="500" class="t-primary" font-size="9.1" font-weight="600" text-anchor="middle">Painel orçamentário</text>
-          <text data-detail="context" x="960" y="513.2" class="t-muted" font-size="7" text-anchor="middle">do exercício</text>
+          <text data-node-label="" data-detail-anchor="" x="960" y="273" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Tela de Despesas</text>
+          <text data-detail="context" x="960" y="286.4" class="t-muted" font-size="7" text-anchor="middle">passos 34 e 35</text>
+        </g>
+
+        <g id="node-despesa" data-node-id="despesa" data-node-label="Despesa" tabindex="0" role="button" aria-label="Focar Despesa, tabela despesas, 05 / ERP" aria-pressed="false" data-node-kind="database" data-node-sublabel="tabela despesas" data-node-context="05 / ERP">
+          <title>Despesa · tabela despesas · 05 / ERP</title>
+          <rect x="904" y="356" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="904" y="356" width="112" height="58" rx="6" class="c-database" data-animate="node" style="--step:7" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(910 362) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="960" y="377" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Despesa</text>
+          <text data-detail="context" x="960" y="393" class="t-muted" font-size="7" text-anchor="middle">tabela despesas</text>
+        </g>
+
+        <g id="node-compraBens" data-node-id="compraBens" data-node-label="Compra e bens" tabindex="0" role="button" aria-label="Focar Compra e bens, no Patrimônio, 05 / ERP" aria-pressed="false" data-node-kind="database" data-node-sublabel="no Patrimônio" data-node-context="05 / ERP">
+          <title>Compra e bens · no Patrimônio · 05 / ERP</title>
+          <rect x="904" y="470" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="904" y="470" width="112" height="58" rx="6" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(910 476) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="962" y="491" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Compra e bens</text>
+          <text data-detail="context" x="960" y="507" class="t-muted" font-size="7" text-anchor="middle">no Patrimônio</text>
+        </g>
+
+        <g id="node-aviso" data-node-id="aviso" data-node-label="Aviso" tabindex="0" role="button" aria-label="Focar Aviso, ao Patrimônio, 05 / ERP" aria-pressed="false" data-node-kind="external" data-node-sublabel="ao Patrimônio" data-node-context="05 / ERP">
+          <title>Aviso · ao Patrimônio · 05 / ERP</title>
+          <rect x="904" y="584" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="904" y="584" width="112" height="58" rx="6" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(910 590) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="960" y="605" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Aviso</text>
+          <text data-detail="context" x="960" y="621" class="t-muted" font-size="7" text-anchor="middle">ao Patrimônio</text>
         </g>
 
         <!-- Flow labels -->
-        <g data-detail="context" data-edge-from="dotacao" data-edge-to="trava" data-edge-label="DOTACAO_INICIAL" data-edge-key="0" data-edge-id="f-dot">
-          <rect x="379.75" y="232" width="85.5" height="16" rx="4" class="c-mask"/>
-          <text x="422.5" y="243" class="t-edge-emphasis" font-size="8" text-anchor="middle">DOTACAO_INICIAL</text>
+        <g data-detail="context" data-edge-from="contabil" data-edge-to="financeiro" data-edge-label="empenho assinado" data-edge-key="0" data-edge-id="f-empenho-assinado">
+          <rect x="54.8" y="193" width="90.4" height="16" rx="4" class="c-mask"/>
+          <text x="100" y="204" class="t-edge-default" font-size="8" text-anchor="middle">empenho assinado</text>
         </g>
-        <g data-detail="context" data-edge-from="reserva" data-edge-to="trava" data-edge-label="RESERVA" data-edge-key="1" data-edge-id="f-res">
-          <rect x="370.20000000000005" y="312" width="46.3" height="16" rx="4" class="c-mask"/>
-          <text x="393.35" y="323" class="t-edge-emphasis" font-size="8" text-anchor="middle">RESERVA</text>
+        <g data-detail="context" data-edge-from="financeiro" data-edge-to="reserva" data-edge-label="nº da reserva" data-edge-key="1" data-edge-id="f-num-reserva">
+          <rect x="169.65" y="188.5" width="75.7" height="16" rx="4" class="c-mask"/>
+          <text x="207.5" y="199.5" class="t-edge-default" font-size="8" text-anchor="middle">nº da reserva</text>
         </g>
-        <g data-detail="context" data-edge-from="empenho" data-edge-to="trava" data-edge-label="EMPENHO" data-edge-key="2" data-edge-id="f-emp">
-          <rect x="364.20000000000005" y="336" width="46.3" height="16" rx="4" class="c-mask"/>
-          <text x="387.35" y="347" class="t-edge-emphasis" font-size="8" text-anchor="middle">EMPENHO</text>
+        <g data-detail="context" data-edge-from="financeiro" data-edge-to="empenho" data-edge-label="nº do empenho" data-edge-key="2" data-edge-id="f-num-empenho">
+          <rect x="169.65" y="290" width="75.7" height="16" rx="4" class="c-mask"/>
+          <text x="207.5" y="301" class="t-edge-default" font-size="8" text-anchor="middle">nº do empenho</text>
         </g>
-        <g data-detail="context" data-edge-from="liquidacao" data-edge-to="trava" data-edge-label="LIQUIDACAO" data-edge-key="3" data-edge-id="f-liq">
-          <rect x="355.5" y="444" width="61" height="16" rx="4" class="c-mask"/>
-          <text x="386" y="455" class="t-edge-emphasis" font-size="8" text-anchor="middle">LIQUIDACAO</text>
+        <g data-detail="context" data-edge-from="reserva" data-edge-to="dados" data-edge-label="guarda o número" data-edge-key="3" data-edge-id="f-guarda-reserva">
+          <rect x="379.75" y="127" width="85.5" height="16" rx="4" class="c-mask"/>
+          <text x="422.5" y="138" class="t-edge-default" font-size="8" text-anchor="middle">guarda o número</text>
         </g>
-        <g data-detail="context" data-edge-from="ordem" data-edge-to="trava" data-edge-label="PAGAMENTO" data-edge-key="4" data-edge-id="f-pag">
-          <rect x="360.4" y="558" width="56.1" height="16" rx="4" class="c-mask"/>
-          <text x="388.45" y="569" class="t-edge-emphasis" font-size="8" text-anchor="middle">PAGAMENTO</text>
+        <g data-detail="context" data-edge-from="empenho" data-edge-to="dados" data-edge-label="guarda o número" data-edge-key="4" data-edge-id="f-guarda-empenho">
+          <rect x="379.75" y="197.5" width="85.5" height="16" rx="4" class="c-mask"/>
+          <text x="422.5" y="208.5" class="t-edge-default" font-size="8" text-anchor="middle">guarda o número</text>
         </g>
-        <g data-detail="context" data-edge-from="fechamento" data-edge-to="trava" data-edge-label="RESTO_A_PAGAR" data-edge-key="5" data-edge-id="f-fech">
-          <rect x="599.65" y="241" width="75.7" height="16" rx="4" class="c-mask"/>
-          <text x="637.5" y="252" class="t-edge-default" font-size="8" text-anchor="middle">RESTO_A_PAGAR</text>
+        <g data-detail="context" data-edge-from="aceite" data-edge-to="pagador" data-edge-label="despesa da nota" data-edge-key="5" data-edge-id="f-despesa-nota">
+          <rect x="487.25" y="404" width="85.5" height="16" rx="4" class="c-mask"/>
+          <text x="530" y="415" class="t-edge-emphasis" font-size="8" text-anchor="middle">despesa da nota</text>
         </g>
-        <g data-detail="context" data-edge-from="estorno" data-edge-to="trava" data-edge-label="lançamento inverso" data-edge-key="6" data-edge-id="f-est">
-          <rect x="587.4" y="487" width="100.2" height="16" rx="4" class="c-mask"/>
-          <text x="637.5" y="498" class="t-edge-default" font-size="8" text-anchor="middle">lançamento inverso</text>
+        <g data-detail="context" data-edge-from="pagador" data-edge-to="despesa" data-edge-label="cria aberta (AB)" data-edge-key="6" data-edge-id="f-cria-despesa">
+          <rect x="807.3" y="355" width="90.4" height="16" rx="4" class="c-mask"/>
+          <text x="852.5" y="366" class="t-edge-emphasis" font-size="8" text-anchor="middle">cria aberta (AB)</text>
         </g>
-        <g data-detail="context" data-edge-from="ordem" data-edge-to="portaPagador" data-edge-label="despesa liquidada" data-edge-key="7" data-edge-id="f-despesa">
-          <rect x="159.85" y="583" width="95.3" height="16" rx="4" class="c-mask"/>
-          <text x="207.5" y="594" class="t-edge-default" font-size="8" text-anchor="middle">despesa liquidada</text>
+        <g data-detail="context" data-edge-from="telaDespesas" data-edge-to="despesa" data-edge-label="liquida e paga" data-edge-key="7" data-edge-id="f-liquida-paga">
+          <rect x="919.7" y="307" width="80.6" height="16" rx="4" class="c-mask"/>
+          <text x="960" y="318" class="t-edge-emphasis" font-size="8" text-anchor="middle">liquida e paga</text>
         </g>
-        <g data-detail="context" data-edge-from="portaPagador" data-edge-to="ordem" data-edge-label="pagamento lido" data-edge-key="8" data-edge-id="f-pago">
-          <rect x="167.2" y="632" width="80.6" height="16" rx="4" class="c-mask"/>
-          <text x="207.5" y="643" class="t-edge-default" font-size="8" text-anchor="middle">pagamento lido</text>
+        <g data-detail="context" data-edge-from="despesa" data-edge-to="pagador" data-edge-label="lê a baixa" data-edge-key="8" data-edge-id="f-le-baixa">
+          <rect x="822" y="404" width="61" height="16" rx="4" class="c-mask"/>
+          <text x="852.5" y="415" class="t-edge-default" font-size="8" text-anchor="middle">lê a baixa</text>
         </g>
-        <g data-detail="context" data-edge-from="trava" data-edge-to="razao" data-edge-label="insere" data-edge-key="9" data-edge-id="f-insere">
-          <rect x="645" y="336" width="41.4" height="16" rx="4" class="c-mask"/>
-          <text x="665.7" y="347" class="t-edge-security" font-size="8" text-anchor="middle">insere</text>
+        <g data-detail="context" data-edge-from="pagador" data-edge-to="aceite" data-edge-label="baixa lida" data-edge-key="9" data-edge-id="f-baixa-lida">
+          <rect x="499.5" y="355" width="61" height="16" rx="4" class="c-mask"/>
+          <text x="530" y="366" class="t-edge-default" font-size="8" text-anchor="middle">baixa lida</text>
         </g>
-        <g data-detail="context" data-edge-from="razao" data-edge-to="saldo" data-edge-label="soma com sinal" data-edge-key="10" data-edge-id="f-soma">
-          <rect x="816.7" y="364" width="80.6" height="16" rx="4" class="c-mask"/>
-          <text x="857" y="375" class="t-edge-default" font-size="8" text-anchor="middle">soma com sinal</text>
+        <g data-detail="context" data-edge-from="bem" data-edge-to="patrimonio" data-edge-label="nota e bens" data-edge-key="10" data-edge-id="f-nota-bens">
+          <rect x="497.05" y="469" width="65.9" height="16" rx="4" class="c-mask"/>
+          <text x="530" y="480" class="t-edge-default" font-size="8" text-anchor="middle">nota e bens</text>
         </g>
-        <g data-detail="context" data-edge-from="saldo" data-edge-to="painel" data-edge-label="colunas da 5.16" data-edge-key="11" data-edge-id="f-col">
-          <rect x="917.25" y="421" width="85.5" height="16" rx="4" class="c-mask"/>
-          <text x="960" y="432" class="t-edge-default" font-size="8" text-anchor="middle">colunas da 5.16</text>
+        <g data-detail="context" data-edge-from="patrimonio" data-edge-to="compraBens" data-edge-label="compra e bens" data-edge-key="11" data-edge-id="f-compra-bens">
+          <rect x="814.65" y="478" width="75.7" height="16" rx="4" class="c-mask"/>
+          <text x="852.5" y="489" class="t-edge-default" font-size="8" text-anchor="middle">compra e bens</text>
+        </g>
+        <g data-detail="context" data-edge-from="bem" data-edge-to="notificador" data-edge-label="pede o aviso" data-edge-key="12" data-edge-id="f-pede-aviso">
+          <rect x="494.6" y="539.5" width="70.8" height="16" rx="4" class="c-mask"/>
+          <text x="530" y="550.5" class="t-edge-dashed" font-size="8" text-anchor="middle">pede o aviso</text>
+        </g>
+        <g data-detail="context" data-edge-from="notificador" data-edge-to="aviso" data-edge-label="e-mail" data-edge-key="13" data-edge-id="f-email">
+          <rect x="831.8" y="592" width="41.4" height="16" rx="4" class="c-mask"/>
+          <text x="852.5" y="603" class="t-edge-dashed" font-size="8" text-anchor="middle">e-mail</text>
         </g>
 
         <!-- Legend -->
         <g data-legend="" data-legend-bridge="">
-          <text x="40" y="690" class="t-primary" font-size="12" font-weight="650">Legenda</text>
-          <g data-legend-semantic-kind="emphasis" data-legend-x="40" data-legend-baseline="710" data-legend-width="205">
-            <path d="M 40 707 L 74 707" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-            <text x="83" y="710" class="t-muted" font-size="10" font-weight="500">Caminho do valor da compra</text>
+          <text x="40" y="684" class="t-primary" font-size="12" font-weight="650">Legenda</text>
+          <g data-legend-semantic-kind="emphasis" data-legend-x="40" data-legend-baseline="704" data-legend-width="192">
+            <path d="M 40 701 L 74 701" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+            <text x="83" y="704" class="t-muted" font-size="10" font-weight="500">Despesa da compra no ERP</text>
           </g>
-          <g data-legend-semantic-kind="security" data-legend-x="267" data-legend-baseline="710" data-legend-width="260">
-            <path d="M 267 707 L 301 707" class="a-security" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-            <text x="310" y="710" class="t-muted" font-size="10" font-weight="500">Lançamento aceito pela trava RN-198</text>
+          <g data-legend-semantic-kind="dashed" data-legend-x="254" data-legend-baseline="704" data-legend-width="174">
+            <path d="M 254 701 L 288 701" class="a-dashed" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+            <text x="297" y="704" class="t-muted" font-size="10" font-weight="500">Aviso após a gravação</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="Dado guardado no banco" data-legend-x="549" data-legend-baseline="710" data-legend-width="180">
-            <rect x="549" y="702" width="14" height="9" rx="2" class="c-database" stroke-width="1"/>
-            <text x="571" y="710" class="t-muted" font-size="10" font-weight="500">Dado guardado no banco</text>
+          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="Dado guardado no banco" data-legend-x="450" data-legend-baseline="704" data-legend-width="180">
+            <rect x="450" y="696" width="14" height="9" rx="2" class="c-database" stroke-width="1"/>
+            <text x="472" y="704" class="t-muted" font-size="10" font-weight="500">Dado guardado no banco</text>
           </g>
-          <g data-legend-semantic-kind="default" data-legend-x="751" data-legend-baseline="710" data-legend-width="260">
-            <path d="M 751 707 L 785 707" class="a-default" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-            <text x="794" y="710" class="t-muted" font-size="10" font-weight="500">Outros lançamentos, ERP e consultas</text>
+          <g data-legend-semantic-kind="default" data-legend-x="652" data-legend-baseline="704" data-legend-width="211">
+            <path d="M 652 701 L 686 701" class="a-default" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+            <text x="695" y="704" class="t-muted" font-size="10" font-weight="500">Número, registro ou leitura</text>
           </g>
         </g>
       </svg>
@@ -6596,62 +6630,72 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h3>Planejado</h3>
         </div>
         <ul>
-          <li>O sistema ainda não existe: este é o desenho da especificação 1.4</li>
-          <li>Fontes: seções 5.9, 5.12 e 5.16, arquitetura 4.4 e ADR-006</li>
-          <li>Cada ato do fluxo gravará um lançamento tipado</li>
+          <li>O módulo ainda não existe. Este é o desenho decidido em 26 e 27/11/2026</li>
+          <li>Fontes: ADR-006, efeitos do aceite e portas Pagador e Patrimonio</li>
+          <li>O controle do orçamento ficará fora do módulo</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot violet"></div>
-          <h3>Os 12 tipos de lançamento</h3>
+          <h3>Papel do módulo</h3>
         </div>
         <ul>
-          <li>Dotação: DOTACAO_INICIAL, CREDITO_ADICIONAL e LIMITACAO</li>
-          <li>Reserva e ajuste: RESERVA e RESERVA_LIBERACAO</li>
-          <li>Empenho: EMPENHO e EMPENHO_ANULACAO</li>
-          <li>Liquidação: LIQUIDACAO e RETENCAO</li>
-          <li>Pagamento: PAGAMENTO</li>
-          <li>Fechamento: RESTO_A_PAGAR e RESERVA_VENCIMENTO</li>
+          <li>Guardará o número da reserva (passo 12) e o do empenho (passo 25b)</li>
+          <li>Criará a despesa aberta quando o fiscal aceitar a nota</li>
+          <li>Criará uma despesa por mês no contrato mensal</li>
+          <li>Lerá a baixa da despesa e nunca gravará o pagamento</li>
+          <li>Registrará a nota e os bens do passo 33a no ERP e avisará o Patrimônio</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot rose"></div>
-          <h3>Invariante RN-198</h3>
+          <h3>O que fica com o Financeiro</h3>
         </div>
         <ul>
-          <li>Pago ≤ liquidado ≤ empenhado ≤ dotação atualizada − limitado</li>
-          <li>O painel mostrará a desigualdade</li>
-          <li>Violação bloqueará o lançamento e gerará achado</li>
+          <li>Dotação, créditos adicionais e saldo do orçamento</li>
+          <li>Emissão do empenho no sistema contábil</li>
+          <li>Liquidação e pagamento na tela de Despesas (passos 34 e 35)</li>
+          <li>Restos a pagar e virada do exercício</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot cyan"></div>
-          <h3>Colunas calculadas (RN-199)</h3>
+          <h3>O que saiu do módulo</h3>
         </div>
         <ul>
-          <li>Dotação atualizada = inicial + créditos adicionais</li>
-          <li>Disponível contábil = atualizada − limitado − empenhado</li>
-          <li>Disponível para novas solicitações = disponível contábil − reservado − pré-reservado</li>
-          <li>Folga = disponível para novas solicitações − planejado do PCA</li>
+          <li>Livro-razão do orçamento e view de saldo</li>
+          <li>Painel orçamentário</li>
+          <li>Trava RN-198 e estorno de reserva ou empenho</li>
+          <li>Numeração de empenho, liquidação e ordem de pagamento</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot emerald"></div>
-          <h3>Só inserção (RN-200)</h3>
+          <h3>Sem mudança no ERP</h3>
         </div>
         <ul>
-          <li>Nenhum lançamento será alterado nem apagado</li>
-          <li>Estorno será um lançamento inverso</li>
-          <li>Sem coluna de saldo: o saldo sairá da view</li>
-          <li>Conciliar com a contabilidade será comparar somas</li>
+          <li>As portas usarão services e models que o ERP já tem</li>
+          <li>O código do Financeiro não mudará</li>
+          <li>A porta Patrimonio repetirá a ordem da tela de compras</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot amber"></div>
+          <h3>Em aberto</h3>
+        </div>
+        <ul>
+          <li>O papel do módulo na nota de empenho, além do número, ainda não está decidido</li>
+          <li>A pergunta irá ao responsável no plano do incremento 4</li>
         </ul>
       </div>
     </div>
