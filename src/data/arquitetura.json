@@ -752,7 +752,7 @@
 "y": 520,
 "titulo": "Incremento 0 · Fundação",
 "sub": "ponte, fluxo no código, eventos, peças",
-"status": "planejado",
+"status": "andamento",
 "texto": "Base técnica do módulo dentro do ERP. Pronto quando um usuário do ERP abrir o módulo, a tela de parâmetros mostrar os limites do Decreto 12.807, o painel mostrar as travas e o teste de arquitetura passar.",
 "itens": [
 {
