@@ -811,7 +811,7 @@
 "x": 480,
 "y": 680,
 "titulo": "Incremento 2 · Contratos vigentes e alertas",
-"sub": "migração dos contratos do ERP",
+"sub": "leitura dos contratos antigos do ERP",
 "status": "planejado",
 "texto": "Pronto quando nenhum contrato vigente estiver sem fiscal e gestor e um alerta de 90 dias chegar a um fiscal real."
 },
