@@ -239,7 +239,7 @@
 "tipo": "ponte",
 "titulo": "Portas",
 "sub": "pedidos do módulo ao ERP e ao mundo",
-"texto": "Interfaces: Identidade, CadastroPessoas, Rubricas, Numerador, Pagador, Patrimonio, Assinador, Calendario, Notificador, Configuracoes, ConsultaPncp, PublicadorPncp, PrecosPublicos, Integridade e ResultadoDisputa. O domínio depende só delas.",
+"texto": "Interfaces: Identidade, CadastroPessoas, Rubricas, Numerador, Pagador, Patrimonio, Assinador, Calendario, Notificador, Configuracoes, ContratosAntigos, ConsultaPncp, PublicadorPncp, PrecosPublicos, Integridade e ResultadoDisputa. O domínio depende só delas. São onze para o ERP e cinco para fora, e a ContratosAntigos entrará no código no incremento 2.",
 "padroes": [
 "Bridge"
 ],
