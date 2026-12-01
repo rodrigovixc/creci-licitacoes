@@ -1,7 +1,7 @@
 {
 "titulo": "Arquitetura do módulo de Compras",
 "intro": "Como o sistema vai funcionar dentro do ERP Área Restrita e em que ponto está a construção. Nada abaixo está implementado ainda, salvo o que estiver marcado como concluído. Fonte: docs/arquitetura, versão 2.0, e especificação 1.4.1.",
-"atualizado": "30 de novembro de 2026",
+"atualizado": "1 de dezembro de 2026",
 "status": {
 "feito": "Concluído",
 "andamento": "Em andamento",
@@ -757,7 +757,7 @@
 "itens": [
 {
 "t": "ComprasServiceProvider, config e rotas do módulo",
-"status": "planejado"
+"status": "feito"
 },
 {
 "t": "Portas, adaptadores do ERP e falsos",
