@@ -761,7 +761,7 @@
 },
 {
 "t": "Portas, adaptadores do ERP e falsos",
-"status": "planejado"
+"status": "feito"
 },
 {
 "t": "Teste de arquitetura (ComprasArchTest)",
