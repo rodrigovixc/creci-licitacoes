@@ -1,7 +1,7 @@
 {
 "titulo": "Arquitetura do módulo de Compras",
 "intro": "Como o sistema vai funcionar dentro do ERP Área Restrita e em que ponto está a construção. Nada abaixo está implementado ainda, salvo o que estiver marcado como concluído. Fonte: docs/arquitetura, versão 2.0, e especificação 1.4.1.",
-"atualizado": "3 de dezembro de 2026",
+"atualizado": "17 de dezembro de 2026",
 "status": {
 "feito": "Concluído",
 "andamento": "Em andamento",
@@ -812,7 +812,7 @@
 "y": 680,
 "titulo": "Incremento 2 · Contratos vigentes e alertas",
 "sub": "leitura dos contratos antigos do ERP",
-"status": "planejado",
+"status": "andamento",
 "texto": "Pronto quando nenhum contrato vigente estiver sem fiscal e gestor e um alerta de 90 dias chegar a um fiscal real."
 },
 {
